@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Geometry Dash Neon Edition v0.4.8</title>
+<title>Geometry Dash Neon Edition</title>
 <style>
   * {
     box-sizing: border-box;
@@ -75,7 +75,7 @@
   .btn-purple { background: linear-gradient(180deg, #a855f7, #6b21a8); }
   .btn-red { background: linear-gradient(180deg, #ff4d6d, #b91c1c); }
   .btn-dark { background: linear-gradient(180deg, #334155, #1e293b); border-color: #64748b; }
-  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+  .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 10px; }
 
   .top-bar {
     position: fixed;
@@ -148,7 +148,7 @@
   .big-btn.play svg { width: 52px; height: 52px; }
 
   .panel {
-    width: min(880px, 96vw);
+    width: min(920px, 96vw);
     max-height: 88vh;
     background: rgba(11, 20, 40, 0.96);
     border: 2px solid #00e5ff;
@@ -179,7 +179,6 @@
     flex-direction: column;
     gap: 10px;
   }
-
   .level-card {
     background: rgba(20, 34, 68, 0.92);
     border: 2px solid rgba(56, 189, 248, 0.45);
@@ -190,8 +189,63 @@
     align-items: center;
     gap: 12px;
   }
+  .diff-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    background: rgba(168, 85, 247, 0.22);
+    border: 1px solid #c084fc;
+    color: #fde047;
+    margin-left: 8px;
+  }
+  .diff-face-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+  }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #facc15, #ea580c);
+    color: #091122;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .top-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .top-table th {
+    text-align: left;
+    color: #38bdf8;
+    font-weight: 900;
+    padding: 8px 10px;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.35);
+  }
+  .top-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .top-table tr:hover td {
+    background: rgba(30, 58, 138, 0.28);
+  }
   .prog-bar {
-    width: 160px;
+    width: 170px;
     height: 10px;
     background: #091122;
     border-radius: 99px;
@@ -203,7 +257,6 @@
     height: 100%;
     background: linear-gradient(90deg, #00e5ff, #22c55e);
   }
-
   .garage-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
@@ -239,15 +292,14 @@
     transform: scale(1.18);
     box-shadow: 0 0 10px #fff;
   }
-
   .inp {
     width: 100%;
     background: #081021;
     border: 2px solid #38bdf8;
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     color: #fff;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     outline: none;
   }
@@ -268,7 +320,6 @@
     border-color: #38bdf8;
     color: #fff;
   }
-
   #gameHud {
     position: fixed;
     top: 10px;
@@ -296,7 +347,6 @@
     width: 0%;
     background: linear-gradient(90deg, #00e5ff, #38ef7d);
   }
-
   #editorUI {
     position: fixed;
     inset: 0;
@@ -312,24 +362,32 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
     background: rgba(10, 18, 36, 0.92);
     padding: 6px 10px;
     border-radius: 14px;
     border: 1px solid #38bdf8;
   }
+  .ed-top-left, .ed-top-right {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
   .ed-side {
     position: fixed;
     right: 8px;
-    top: 64px;
+    top: 62px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    background: rgba(10, 18, 36, 0.92);
-    padding: 8px;
+    gap: 5px;
+    background: rgba(10, 18, 36, 0.94);
+    padding: 7px;
     border-radius: 14px;
     border: 1px solid #38bdf8;
+    max-height: calc(100vh - 185px);
+    overflow-y: auto;
   }
   .ed-bottom {
     position: fixed;
@@ -351,8 +409,8 @@
     padding-bottom: 2px;
   }
   .ed-item {
-    min-width: 64px;
-    height: 46px;
+    min-width: 82px;
+    height: 60px;
     border-radius: 10px;
     background: #16264a;
     border: 2px solid #334155;
@@ -364,6 +422,7 @@
     font-weight: 800;
     cursor: pointer;
     flex-shrink: 0;
+    padding: 2px 4px;
   }
   .ed-item.active {
     border-color: #fde047;
@@ -372,18 +431,29 @@
   }
   .dpad {
     display: grid;
-    grid-template-columns: repeat(3, 30px);
+    grid-template-columns: repeat(3, 28px);
     gap: 3px;
     justify-content: center;
   }
   .dpad button {
-    height: 28px;
+    height: 26px;
     border-radius: 6px;
     border: 1px solid #64748b;
     background: #1e293b;
     color: #fff;
     font-weight: 900;
     cursor: pointer;
+  }
+  .info-box {
+    background: #091226;
+    border: 1px solid #38bdf8;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
   }
 </style>
 </head>
@@ -393,8 +463,9 @@
 
 <div class="top-bar" id="topBar">
   <div style="display:flex;gap:8px;align-items:center;">
-    <div class="pill">Geometry Dash <span style="color:#fde047;">v0.4.8</span></div>
+    <div class="pill">Geometry Dash <span style="color:#fde047;">Neon</span></div>
     <div class="pill" id="topIconInfo">★ Иконка #1</div>
+    <button type="button" class="btn btn-dark btn-sm" data-act="toggleSound" id="topSoundBtn">🔊 Звук: ВКЛ</button>
   </div>
   <div style="display:flex;gap:8px;align-items:center;">
     <div class="pill warn" id="cloudBadge">☁️ Подключение...</div>
@@ -404,7 +475,7 @@
 
 <div class="screen" id="menuScreen">
   <div class="title-logo">GEOMETRY DASH</div>
-  <div class="subtitle">NEON EDITION • CLOUD V0.4.8</div>
+  <div class="subtitle">NEON EDITION • UP TO 25X SPEED</div>
   <div class="main-buttons">
     <button type="button" class="btn btn-blue big-btn" data-act="openGarage">
       <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
@@ -464,11 +535,86 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
       <button type="button" class="btn btn-orange" data-act="openEditor">🛠 Редактор уровней</button>
       <button type="button" class="btn btn-blue" data-act="openOnline">🌐 Онлайн-уровни (LIVE)</button>
+      <button type="button" class="btn btn-red" data-act="openHardestTop">🏆 Топ сложных</button>
       <button type="button" class="btn btn-purple" data-act="openCodeModal">📋 Импорт / Экспорт кода</button>
     </div>
-    <div style="font-size:13px;color:#94a3b8;line-height:1.45;background:#091226;padding:12px;border-radius:14px;">
-      Создай уровень в редакторе с 7 режимами, порталами и 9 триггерами (<b>Move, Alpha, Toggle, Pulse, BG, GRD, Spawn, Shake, Speed</b>), нажми <b>«🌐 Выложить»</b> — и он появится у тебя и у друга в разделе <b>Онлайн-уровни</b>!
+    <div style="font-size:12px;color:#94a3b8;line-height:1.5;background:#091226;padding:12px;border-radius:14px;">
+      <strong style="color:#fde047;">Бинды ПК:</strong> Игра: <strong style="color:#fff;">↑ / Space / W</strong> — прыжок, <strong style="color:#fff;">Shift</strong> — чекпоинт (в практике), <strong style="color:#fff;">R</strong> — рестарт. Редактор: <strong style="color:#fff;">WASD</strong> — двигать объект, <strong style="color:#fff;">Стрелки</strong> — камера, <strong style="color:#fff;">1–6</strong> — инструменты, <strong style="color:#fff;">Ctrl+C / Ctrl+V</strong> — копировать/вставить, <strong style="color:#fff;">R</strong> — поворот, <strong style="color:#fff;">Q/E</strong> — сдвиг X, <strong style="color:#fff;">G/O</strong> — Group/Obj, <strong style="color:#fff;">L</strong> — слой декора, <strong style="color:#fff;">P</strong> — тест, <strong style="color:#fff;">Del</strong> — удалить.
     </div>
+  </div>
+</div>
+
+<div class="screen hidden" id="hardestTopScreen">
+  <div class="panel">
+    <div class="panel-header">
+      <button type="button" class="btn btn-red btn-sm" data-act="openCreator">← Назад</button>
+      <div class="panel-title">🏆 ТАБЛИЦА СЛОЖНЕЙШИХ УРОВНЕЙ</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn btn-blue btn-sm" data-act="refreshHardestTop">↻ Обновить</button>
+        <button type="button" class="btn btn-green btn-sm hidden" id="addTopEntryBtn" data-act="openAddTopEntry">+ Добавить уровень</button>
+      </div>
+    </div>
+    <div id="topAdminHint" style="font-size:11px;font-weight:800;color:#94a3b8;">
+      Таблица сложнейших уровней. Изменять список может только админ (450545-coderX).
+    </div>
+    <div class="scroll-area" id="hardestTopContainer"></div>
+  </div>
+</div>
+
+<div class="screen hidden" id="topEditModal">
+  <div class="panel" style="max-width:460px;">
+    <div class="panel-header">
+      <div class="panel-title" id="topModalTitle">🏆 ДОБАВИТЬ В ТОП</div>
+      <button type="button" class="btn btn-dark btn-sm" data-act="closeTopModal">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <label style="font-size:12px;font-weight:800;">Привязать онлайн-уровень:</label>
+      <select class="inp" id="topLinkedLevelSelect"></select>
+
+      <label style="font-size:12px;font-weight:800;">Название в таблице:</label>
+      <input class="inp" id="topNameInp" placeholder="Название уровня">
+
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;">
+          <label style="font-size:12px;font-weight:800;">Место в топе:</label>
+          <input class="inp" id="topRankInp" type="number" min="1" value="1">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px;font-weight:800;">Звёзды (1–10):</label>
+          <select class="inp" id="topStarsSelect"></select>
+        </div>
+      </div>
+
+      <label style="font-size:12px;font-weight:800;">Сложность (лицо):</label>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <canvas id="topDiffFacePreview" width="34" height="34" style="flex-shrink:0;"></canvas>
+        <select class="inp" id="topDiffSelect"></select>
+      </div>
+
+      <label style="font-size:12px;font-weight:800;">Автор:</label>
+      <input class="inp" id="topAuthorInp" placeholder="Автор">
+    </div>
+    <button type="button" class="btn btn-green" data-act="saveTopModal">Сохранить в топ</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="rateModal">
+  <div class="panel" style="max-width:420px;">
+    <div class="panel-header">
+      <div class="panel-title">★ ОЦЕНКА УРОВНЯ</div>
+      <button type="button" class="btn btn-dark btn-sm" data-act="closeRateModal">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div id="rateTargetName" style="font-size:14px;font-weight:900;color:#38ef7d;">Уровень</div>
+      <label style="font-size:12px;font-weight:800;">Выбери сложность:</label>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <canvas id="rateDiffFacePreview" width="34" height="34" style="flex-shrink:0;"></canvas>
+        <select class="inp" id="rateDiffSelect"></select>
+      </div>
+      <label style="font-size:12px;font-weight:800;">Выбери звёзды:</label>
+      <select class="inp" id="rateStarsSelect"></select>
+    </div>
+    <button type="button" class="btn btn-green" data-act="saveRateModal">Сохранить оценку</button>
   </div>
 </div>
 
@@ -477,12 +623,15 @@
     <div class="panel-header">
       <button type="button" class="btn btn-red btn-sm" data-act="openCreator">← Назад</button>
       <div class="panel-title">🌐 ОНЛАЙН-УРОВНИ</div>
-      <div style="display:flex;gap:6px;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select class="inp" id="onlineDiffFilter" style="width:auto;padding:5px 8px;font-size:11px;">
+          <option value="all">Все сложности</option>
+        </select>
         <button type="button" class="btn btn-blue btn-sm" data-act="refreshOnline">↻ Обновить</button>
         <button type="button" class="btn btn-purple btn-sm" data-act="openCodeModal">📋 Код</button>
       </div>
     </div>
-    <input class="inp" id="onlineSearch" placeholder="Поиск по названию или автору...">
+    <input class="inp" id="onlineSearch" placeholder="Поиск по названию, сложности или автору...">
     <div class="scroll-area" id="onlineList"></div>
   </div>
 </div>
@@ -511,13 +660,13 @@
         <div style="font-size:13px;color:#fde047;font-weight:800;margin-top:4px;" id="profStats">Звёзд: 0 ★ • Статус: Игрок</div>
       </div>
       <div style="background:#1e1035;padding:12px;border-radius:14px;border:1px solid #a855f7;">
-        <div style="font-size:12px;font-weight:800;color:#d8b4fe;margin-bottom:6px;">👑 ПРАВА АДМИНА / МОДЕРАТОРА (PIN: 2026)</div>
+        <div style="font-size:12px;font-weight:800;color:#d8b4fe;margin-bottom:6px;">👑 ПРАВА АДМИНА (ТОЛЬКО ДЛЯ 450545-coderX • PIN: 2026)</div>
         <div style="display:flex;gap:8px;" id="pinBox">
           <input class="inp" id="pinInp" placeholder="Введи PIN...">
           <button type="button" class="btn btn-purple" data-act="checkPin">ОК</button>
         </div>
         <div id="adminActiveText" class="hidden" style="font-size:12px;color:#86efac;font-weight:800;">
-          ✓ Права Админа активны! Открыты иконки «До нас» (#83) и «Догги» (#84) + оценка онлайн-уровней.
+          ✓ Права Админа активны! Открыты иконки «До нас» (#83) и «Догги» (#84) + оценка онлайн-уровней и редактирование таблицы сложнейших уровней.
         </div>
       </div>
       <button type="button" class="btn btn-red" data-act="logoutAccount">Выйти из аккаунта</button>
@@ -539,19 +688,76 @@
   </div>
 </div>
 
+<div class="screen hidden" id="edPauseModal">
+  <div class="panel" style="max-width:420px;">
+    <div class="panel-header">
+      <div class="panel-title">⏸ МЕНЮ РЕДАКТОРА</div>
+      <button type="button" class="btn btn-dark btn-sm" data-act="closeEdPause">✕</button>
+    </div>
+    <div class="info-box">
+      <div id="edPauseObjs">Объектов на уровне: 0</div>
+      <div id="edPauseTime">Примерное время уровня: 0.0 сек</div>
+      <div id="edPauseStartInfo">Старт: Куб • Скорость 1x • Музыка: Neon Pulse</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-green" style="flex:1;" data-act="closeEdPause">Продолжить</button>
+      <button type="button" class="btn btn-blue" style="flex:1;" data-act="openLevelSettings">Настройки уровня</button>
+      <button type="button" class="btn btn-red" style="flex:1;" data-act="exitEditor">Выйти</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen hidden" id="lvlSettingsModal">
+  <div class="panel" style="max-width:440px;">
+    <div class="panel-header">
+      <div class="panel-title">⚙️ НАСТРОЙКИ УРОВНЯ</div>
+      <button type="button" class="btn btn-dark btn-sm" data-act="closeLevelSettings">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <label style="font-size:12px;font-weight:800;">Стартовый режим:</label>
+      <select class="inp" id="setStartMode">
+        <option value="cube">Куб</option>
+        <option value="ship">Корабль</option>
+        <option value="ball">Шар</option>
+        <option value="ufo">НЛО</option>
+        <option value="wave">Волна</option>
+        <option value="robot">Робот</option>
+        <option value="spider">Паук</option>
+      </select>
+
+      <label style="font-size:12px;font-weight:800;">Стартовая скорость (до 25x):</label>
+      <select class="inp" id="setStartSpeed"></select>
+
+      <label style="font-size:12px;font-weight:800;">Музыка / темп трека:</label>
+      <select class="inp" id="setMusicTrack">
+        <option value="pulse">Neon Pulse (128 BPM)</option>
+        <option value="cyber">Cyber Dash (140 BPM)</option>
+        <option value="hyper">Hyper Rush (160 BPM)</option>
+        <option value="void">Void Synth (110 BPM)</option>
+        <option value="none">Без музыки</option>
+      </select>
+    </div>
+    <button type="button" class="btn btn-green" data-act="saveLevelSettings">Сохранить настройки</button>
+  </div>
+</div>
+
 <div class="screen hidden" id="trigModal">
   <div class="panel" style="max-width:420px;">
     <div class="panel-header">
-      <div class="panel-title">НАСТРОЙКА ОБЪЕКТА / ТРИГГЕРА</div>
+      <div class="panel-title" id="modalTitle">EDIT OBJECT</div>
       <button type="button" class="btn btn-dark btn-sm" data-act="closeTrigModal">✕</button>
     </div>
     <div id="trigFields" style="display:flex;flex-direction:column;gap:8px;"></div>
-    <button type="button" class="btn btn-green" data-act="saveTrigModal">Сохранить параметры</button>
+    <button type="button" class="btn btn-green" data-act="saveTrigModal">Сохранить</button>
   </div>
 </div>
 
 <div id="gameHud" class="hidden">
-  <button type="button" class="btn btn-red btn-sm" data-act="exitPlay">❚❚ Выход</button>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" class="btn btn-red btn-sm" data-act="exitPlay">❚❚ Выход</button>
+    <button type="button" class="btn btn-dark btn-sm" data-act="togglePractice" id="hudPracticeBtn">◇ Практика: ВЫКЛ</button>
+    <button type="button" class="btn btn-purple btn-sm hidden" data-act="placeCheckpoint" id="hudChkBtn">+ Чекпоинт</button>
+  </div>
   <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:center;">
     <div class="hud-progress"><div class="hud-fill" id="hudFill"></div></div>
     <div style="font-weight:900;font-size:13px;min-width:42px;" id="hudPct">0%</div>
@@ -561,38 +767,49 @@
 
 <div id="editorUI" class="hidden">
   <div class="ed-top">
-    <div style="display:flex;gap:6px;align-items:center;">
-      <button type="button" class="btn btn-red btn-sm" data-act="exitEditor">← Выход</button>
-      <input class="inp" id="edLevelName" value="Мой уровень" style="width:140px;padding:5px 8px;font-size:12px;">
+    <div class="ed-top-left">
+      <button type="button" class="btn btn-dark btn-sm" data-act="openEdPause" title="Esc">❚❚ Пауза</button>
+      <button type="button" class="btn btn-blue btn-sm" data-act="openLevelSettings">⚙️ Настройки</button>
+      <input class="inp" id="edLevelName" value="Мой уровень" style="width:130px;padding:5px 8px;font-size:12px;">
+      <canvas id="edTexPreview" width="26" height="26" style="border-radius:6px;border:1px solid #38bdf8;background:#081021;"></canvas>
+      <button type="button" class="btn btn-dark btn-sm" id="edTexBtn" data-act="edTexCycle" title="T">🧱 Сетка 2K</button>
+      <button type="button" class="btn btn-purple btn-sm" id="edDecoLayerBtn" data-act="edDecoLayerCycle" title="L">🎭 Слой: Задний</button>
     </div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-      <button type="button" class="btn btn-dark btn-sm" data-act="edZoomOut">🔍-</button>
+    <div class="ed-top-right">
+      <button type="button" class="btn btn-dark btn-sm" data-act="edZoomOut" title="-">🔍-</button>
       <span style="font-size:11px;font-weight:800;" id="edZoomLbl">100%</span>
-      <button type="button" class="btn btn-dark btn-sm" data-act="edZoomIn">🔍+</button>
-      <button type="button" class="btn btn-dark btn-sm" data-act="edClear">🗑 Очистить</button>
+      <button type="button" class="btn btn-dark btn-sm" data-act="edZoomIn" title="+">🔍+</button>
+      <button type="button" class="btn btn-dark btn-sm" data-act="edClear">🗑</button>
       <button type="button" class="btn btn-purple btn-sm" data-act="edPublish">🌐 Выложить</button>
-      <button type="button" class="btn btn-green btn-sm" data-act="edTest">▶ ТЕСТ</button>
+      <button type="button" class="btn btn-green btn-sm" data-act="edTest" title="P / F5">▶ ТЕСТ</button>
     </div>
   </div>
 
   <div class="ed-side">
-    <button type="button" class="btn btn-blue btn-sm" id="toolBuildBtn" data-act="edToolBuild">✏️ Строить</button>
-    <button type="button" class="btn btn-dark btn-sm" id="toolEditBtn" data-act="edToolEdit">👆 Выбрать</button>
-    <button type="button" class="btn btn-dark btn-sm" id="toolDelBtn" data-act="edToolDel">❌ Удалить</button>
-    <button type="button" class="btn btn-orange btn-sm" data-act="edEditObj">⚙️ Edit Obj</button>
-    <button type="button" class="btn btn-dark btn-sm" data-act="edRotate">↻ Поворот</button>
+    <button type="button" class="btn btn-blue btn-sm" id="toolBuildBtn" data-act="edToolBuild" title="1">✏️ Строить [1]</button>
+    <button type="button" class="btn btn-dark btn-sm" id="toolSwipeBtn" data-act="edToggleSwipe" title="2">🖌 Swipe: ВЫКЛ [2]</button>
+    <button type="button" class="btn btn-dark btn-sm" id="toolPanBtn" data-act="edToolPan" title="3">📷 Камера [3]</button>
+    <button type="button" class="btn btn-dark btn-sm" id="toolFreeMoveBtn" data-act="edToolFreeMove" title="4">✥ Free Move [4]</button>
+    <button type="button" class="btn btn-dark btn-sm" id="toolEditBtn" data-act="edToolEdit" title="5">👆 Выбрать [5]</button>
+    <button type="button" class="btn btn-dark btn-sm" id="toolDelBtn" data-act="edToolDel" title="6">❌ Удалить [6]</button>
+    <button type="button" class="btn btn-purple btn-sm" id="edGroupQuickBtn" data-act="edEditGroup" title="G">👥 Edit Group [G]</button>
+    <button type="button" class="btn btn-orange btn-sm" id="edEditObjBtn" data-act="edEditObj" title="O">⚙️ Edit Obj [O]</button>
+    <button type="button" class="btn btn-dark btn-sm" data-act="edRotate" title="R">↻ Rotate [R]</button>
     <div class="dpad">
-      <div></div><button type="button" data-act="edMoveUp">↑</button><div></div>
-      <button type="button" data-act="edMoveLeft">←</button><button type="button" data-act="edMoveDown">↓</button><button type="button" data-act="edMoveRight">→</button>
+      <div></div><button type="button" data-act="edMoveUp" title="W">↑</button><div></div>
+      <button type="button" data-act="edMoveLeft" title="A">←</button><button type="button" data-act="edMoveDown" title="S">↓</button><button type="button" data-act="edMoveRight" title="D">→</button>
     </div>
   </div>
 
   <div class="ed-bottom">
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-blue btn-sm" data-act="edCatBlocks">Блоки и Шипы</button>
-      <button type="button" class="btn btn-purple btn-sm" data-act="edCatPortals">Порталы и Скорость</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-blue btn-sm" data-act="edCatBlocks">Блоки, Шипы и Пилы</button>
+      <button type="button" class="btn btn-orange btn-sm" data-act="edCatPadsOrbs">🟡 Пады и Орбы</button>
+      <button type="button" class="btn btn-dark btn-sm" data-act="edCatDeco">✨ Неон Декор</button>
+      <button type="button" class="btn btn-purple btn-sm" data-act="edCatPortals">Порталы и Скорость (до 25x)</button>
       <button type="button" class="btn btn-orange btn-sm" data-act="edCatTriggers">Триггеры (9)</button>
       <button type="button" class="btn btn-dark btn-sm" data-act="edBgCycle">Фон уровня</button>
+      <span style="font-size:11px;color:#94a3b8;font-weight:700;margin-left:auto;">Swipe [2] — вкл/выкл для 1/5/6 • WASD — двигать • Стрелки — камера • Ctrl+C/V — копия</span>
     </div>
     <div class="ed-items" id="edItemsRow"></div>
   </div>
@@ -601,13 +818,560 @@
 <script>
 (function() {
   var FIREBASE_URL = "https://gd-neon-default-rtdb.firebaseio.com";
+  var SOLE_ADMIN_NICK = "450545-coderX";
   var TILE = 42;
   var CEILING_TILES = 10;
+
+  var SPEED_VALUES = [0.5, 1, 1.3, 1.6, 2, 3, 5, 10, 15, 20, 25];
+
+  var DIFFICULTIES = [
+    { id: "Auto",           label: "Auto",           color: "#38bdf8", face: "auto",    stars: 1 },
+    { id: "Easy",           label: "Easy",           color: "#3b82f6", face: "easy",    stars: 2 },
+    { id: "Normal",         label: "Normal",         color: "#22c55e", face: "normal",  stars: 3 },
+    { id: "Hard",           label: "Hard",           color: "#facc15", face: "hard",    stars: 5 },
+    { id: "Harder",         label: "Harder",         color: "#f97316", face: "harder",  stars: 7 },
+    { id: "Insane",         label: "Insane",         color: "#ec4899", face: "insane",  stars: 9 },
+    { id: "Demon",          label: "Demon",          color: "#ef4444", face: "demon",   stars: 10 },
+    { id: "Easy Demon",     label: "Easy Demon",     color: "#a855f7", face: "demon",   stars: 10 },
+    { id: "Medium Demon",   label: "Medium Demon",   color: "#c026d3", face: "demon",   stars: 10 },
+    { id: "Hard Demon",     label: "Hard Demon",     color: "#e11d48", face: "demon",   stars: 10 },
+    { id: "Insane Demon",   label: "Insane Demon",   color: "#dc2626", face: "demon",   stars: 10 },
+    { id: "Extreme Demon",  label: "Extreme Demon",  color: "#ff0055", face: "extreme", stars: 10 },
+    { id: "Infinity Demon", label: "Infinity Demon", color: "#00e5ff", face: "infinity",stars: 10 }
+  ];
+
+  function getDiffInfo(diffName) {
+    var clean = String(diffName || "Demon").trim();
+    for (var i = 0; i < DIFFICULTIES.length; i++) {
+      if (DIFFICULTIES[i].id.toLowerCase() === clean.toLowerCase()) return DIFFICULTIES[i];
+    }
+    return DIFFICULTIES[6];
+  }
+
+  function drawDiffFace(cv, diffName) {
+    if (!cv) return;
+    var c = cv.getContext("2d");
+    var w = cv.width, h = cv.height;
+    var info = getDiffInfo(diffName);
+    c.clearRect(0, 0, w, h);
+
+    c.save();
+    c.translate(w / 2, h / 2);
+    var r = Math.min(w, h) * 0.42;
+
+    c.fillStyle = info.color;
+    c.strokeStyle = "#ffffff";
+    c.lineWidth = 2;
+
+    if (info.face === "demon" || info.face === "extreme" || info.face === "infinity") {
+      // Демоническое лицо с рогами
+      c.beginPath();
+      c.moveTo(-r * 0.95, -r * 0.85);
+      c.lineTo(-r * 0.45, -r * 0.45);
+      c.lineTo(0, -r * 0.85);
+      c.lineTo(r * 0.45, -r * 0.45);
+      c.lineTo(r * 0.95, -r * 0.85);
+      c.lineTo(r * 0.85, r * 0.25);
+      c.lineTo(0, r * 1.05);
+      c.lineTo(-r * 0.85, r * 0.25);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Злые глаза
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.moveTo(-r * 0.55, -r * 0.15);
+      c.lineTo(-r * 0.15, r * 0.05);
+      c.lineTo(-r * 0.5, r * 0.12);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(r * 0.55, -r * 0.15);
+      c.lineTo(r * 0.15, r * 0.05);
+      c.lineTo(r * 0.5, r * 0.12);
+      c.closePath();
+      c.fill();
+
+      // Ухмылка
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(-r * 0.42, r * 0.42);
+      c.lineTo(0, r * 0.62);
+      c.lineTo(r * 0.42, r * 0.42);
+      c.stroke();
+    } else {
+      // Круглое лицо сложности
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = "#ffffff";
+      if (info.face === "auto") {
+        // Спокойное лицо Auto
+        c.beginPath();
+        c.arc(-r * 0.35, -r * 0.1, r * 0.15, 0, Math.PI * 2);
+        c.arc(r * 0.35, -r * 0.1, r * 0.15, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.arc(0, r * 0.2, r * 0.32, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+      } else if (info.face === "easy" || info.face === "normal") {
+        // Улыбка
+        c.beginPath();
+        c.arc(-r * 0.34, -r * 0.15, r * 0.16, 0, Math.PI * 2);
+        c.arc(r * 0.34, -r * 0.15, r * 0.16, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.arc(0, r * 0.12, r * 0.42, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.stroke();
+      } else {
+        // Нахмуренные брови (Hard / Harder / Insane)
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-r * 0.6, -r * 0.35);
+        c.lineTo(-r * 0.15, -r * 0.1);
+        c.moveTo(r * 0.6, -r * 0.35);
+        c.lineTo(r * 0.15, -r * 0.1);
+        c.stroke();
+
+        c.beginPath();
+        c.arc(-r * 0.32, r * 0.05, r * 0.13, 0, Math.PI * 2);
+        c.arc(r * 0.32, r * 0.05, r * 0.13, 0, Math.PI * 2);
+        c.fill();
+
+        c.beginPath();
+        c.moveTo(-r * 0.35, r * 0.45);
+        c.lineTo(r * 0.35, r * 0.45);
+        c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  function makeDiffBadgeHtml(diffName) {
+    var info = getDiffInfo(diffName);
+    return '<span class="diff-badge" style="border-color:' + info.color + ';color:' + info.color + ';">' + info.label + '</span>';
+  }
 
   var COLORS = [
     "#00ff88","#00e5ff","#3b82f6","#a855f7","#ec4899","#ef4444",
     "#f97316","#facc15","#ffffff","#94a3b8","#10b981","#6366f1"
   ];
+
+  var BLOCK_TEXTURES = [
+    { id: "grid",     name: "Сетка 2K" },
+    { id: "stripes",  name: "Полосы 2K" },
+    { id: "bricks",   name: "Кирпич 2K" },
+    { id: "concrete", name: "Бетон 2K" }
+  ];
+
+  var DEFAULT_HARDEST_TOP = [
+    { id: "top_1", rank: 1, name: "Neon Cataclysm", diff: "Extreme Demon", stars: 10, author: SOLE_ADMIN_NICK, linkedLevelId: "", bg: 3, speed: 1.45, len: 190 },
+    { id: "top_2", rank: 2, name: "Geometrical Dominator", diff: "Insane", stars: 9, author: "RobTop / Neon", linkedLevelId: "", bg: 1, speed: 1.3, len: 175 },
+    { id: "top_3", rank: 3, name: "Base After Base", diff: "Harder", stars: 6, author: "RobTop / Neon", linkedLevelId: "", bg: 0, speed: 1.3, len: 150 }
+  ];
+
+  var TEX_2K_SIZE = 256;
+  var tex2kCache = {};
+
+  function get2KCanvas(texId) {
+    if (tex2kCache[texId]) return tex2kCache[texId];
+    var c = document.createElement("canvas");
+    c.width = TEX_2K_SIZE;
+    c.height = TEX_2K_SIZE;
+    var g = c.getContext("2d");
+
+    g.fillStyle = "#091329";
+    g.fillRect(0, 0, TEX_2K_SIZE, TEX_2K_SIZE);
+
+    for (var i = 0; i < 720; i++) {
+      var nx = (i * 73) % TEX_2K_SIZE;
+      var ny = ((i * 137) + Math.floor(i / 8) * 23) % TEX_2K_SIZE;
+      g.fillStyle = i % 2 === 0 ? "rgba(125, 211, 252, 0.22)" : "rgba(2, 6, 23, 0.5)";
+      g.fillRect(nx, ny, 4, 4);
+    }
+
+    g.strokeStyle = "rgba(56, 189, 248, 0.65)";
+    g.lineWidth = 2.5;
+    if (texId === "stripes") {
+      for (var s = -TEX_2K_SIZE; s < TEX_2K_SIZE * 2; s += 24) {
+        g.beginPath();
+        g.moveTo(s, 0);
+        g.lineTo(s - TEX_2K_SIZE * 0.5, TEX_2K_SIZE);
+        g.stroke();
+      }
+    } else if (texId === "bricks") {
+      var rows = 8;
+      var rh = TEX_2K_SIZE / rows;
+      for (var r = 0; r < rows; r++) {
+        var y = r * rh;
+        g.beginPath(); g.moveTo(0, y); g.lineTo(TEX_2K_SIZE, y); g.stroke();
+        var off = (r % 2) * 32;
+        for (var bx = off; bx < TEX_2K_SIZE; bx += 64) {
+          g.beginPath(); g.moveTo(bx, y); g.lineTo(bx, y + rh); g.stroke();
+        }
+      }
+    } else if (texId === "concrete") {
+      g.strokeStyle = "rgba(186, 230, 253, 0.42)";
+      g.lineWidth = 2;
+      for (var cr = 0; cr < 6; cr++) {
+        var cy = (cr + 1) * (TEX_2K_SIZE / 6);
+        g.beginPath(); g.moveTo(0, cy); g.lineTo(TEX_2K_SIZE, cy); g.stroke();
+      }
+      g.fillStyle = "rgba(56, 189, 248, 0.26)";
+      g.beginPath();
+      g.arc(TEX_2K_SIZE / 2, TEX_2K_SIZE / 2, 34, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+    } else {
+      var step = TEX_2K_SIZE / 4;
+      for (var gx = 0; gx <= TEX_2K_SIZE; gx += step) {
+        g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, TEX_2K_SIZE); g.stroke();
+      }
+      for (var gy = 0; gy <= TEX_2K_SIZE; gy += step) {
+        g.beginPath(); g.moveTo(0, gy); g.lineTo(TEX_2K_SIZE, gy); g.stroke();
+      }
+    }
+
+    tex2kCache[texId] = c;
+    return c;
+  }
+
+  function get2KPattern(ctx, texId) {
+    return ctx.createPattern(get2KCanvas(texId), "repeat");
+  }
+
+  function renderTexPreview() {
+    var pv = document.getElementById("edTexPreview");
+    if (!pv) return;
+    var pctx = pv.getContext("2d");
+    var tex = BLOCK_TEXTURES[state.edTexIndex % BLOCK_TEXTURES.length];
+    pctx.clearRect(0, 0, 26, 26);
+    pctx.drawImage(get2KCanvas(tex.id), 0, 0, 64, 64, 0, 0, 26, 26);
+  }
+
+  function getOrbColor(type) {
+    if (type === "orb_blue") return "#3b82f6";
+    if (type === "orb_purple") return "#a855f7";
+    if (type === "orb_black") return "#1e293b";
+    if (type === "orb_green") return "#22c55e";
+    if (type === "orb_red") return "#ef4444";
+    return "#facc15";
+  }
+
+  function getPadColor(type) {
+    if (type === "pad_blue") return "#3b82f6";
+    if (type === "pad_red") return "#ef4444";
+    if (type === "pad_purple") return "#a855f7";
+    return "#f97316";
+  }
+
+  function getObjectMeta(type) {
+    var map = {
+      block:            { label: "Блок",            color: "#1e3a8a", chevrons: 0, spd: 1 },
+      slab:             { label: "Плита",           color: "#2563eb", chevrons: 0, spd: 1 },
+      spike:            { label: "Шип",             color: "#ef4444", chevrons: 0, spd: 1 },
+      spike_small:      { label: "Малый шип",       color: "#fb7185", chevrons: 0, spd: 1 },
+      spike_tall:       { label: "Длинный шип",     color: "#e11d48", chevrons: 0, spd: 1 },
+      spike_double:     { label: "Двойной шип",     color: "#dc2626", chevrons: 0, spd: 1 },
+      spike_ceil:       { label: "Потолоч. шип",    color: "#f43f5e", chevrons: 0, spd: 1 },
+      saw:              { label: "Пила",            color: "#38bdf8", chevrons: 0, spd: 1 },
+      saw_small:        { label: "Малая пила",      color: "#7dd3fc", chevrons: 0, spd: 1 },
+      saw_large:        { label: "Большая пила",    color: "#0284c7", chevrons: 0, spd: 1 },
+      orb:              { label: "Жёлтый орб",      color: "#facc15", chevrons: 0, spd: 1 },
+      orb_yellow:       { label: "Жёлтый орб",      color: "#facc15", chevrons: 0, spd: 1 },
+      orb_blue:         { label: "Синий орб",       color: "#3b82f6", chevrons: 0, spd: 1 },
+      orb_purple:       { label: "Фиол. орб",       color: "#a855f7", chevrons: 0, spd: 1 },
+      orb_black:        { label: "Чёрный орб",      color: "#1e293b", chevrons: 0, spd: 1 },
+      orb_green:        { label: "Зелёный орб",     color: "#22c55e", chevrons: 0, spd: 1 },
+      orb_red:          { label: "Красный орб",     color: "#ef4444", chevrons: 0, spd: 1 },
+      pad:              { label: "Жёлтый пад",      color: "#f97316", chevrons: 0, spd: 1 },
+      pad_blue:         { label: "Синий пад",       color: "#3b82f6", chevrons: 0, spd: 1 },
+      pad_red:          { label: "Красный пад",     color: "#ef4444", chevrons: 0, spd: 1 },
+      pad_purple:       { label: "Фиол. пад",       color: "#a855f7", chevrons: 0, spd: 1 },
+      deco_neon_bar:    { label: "Неон полоса",     color: "#00e5ff", chevrons: 0, spd: 1 },
+      deco_neon_ring:   { label: "Неон кольцо",     color: "#e879f9", chevrons: 0, spd: 1 },
+      deco_neon_cross:  { label: "Неон крест",      color: "#22d3ee", chevrons: 0, spd: 1 },
+      deco_neon_diamond:{ label: "Неон ромб",       color: "#f472b6", chevrons: 0, spd: 1 },
+      deco_neon_grid:   { label: "Неон рамка",      color: "#4ade80", chevrons: 0, spd: 1 },
+      portal_cube:      { label: "Портал Куб",      color: "#22c55e", chevrons: 0, spd: 1 },
+      portal_ship:      { label: "Портал Корабль",  color: "#ec4899", chevrons: 0, spd: 1 },
+      portal_ball:      { label: "Портал Шар",      color: "#ef4444", chevrons: 0, spd: 1 },
+      portal_ufo:       { label: "Портал НЛО",      color: "#f97316", chevrons: 0, spd: 1 },
+      portal_wave:      { label: "Портал Волна",    color: "#00e5ff", chevrons: 0, spd: 1 },
+      portal_robot:     { label: "Портал Робот",    color: "#e2e8f0", chevrons: 0, spd: 1 },
+      portal_spider:    { label: "Портал Паук",     color: "#a855f7", chevrons: 0, spd: 1 },
+      grav_up:          { label: "Грав. Вверх",     color: "#facc15", chevrons: 0, spd: 1 },
+      grav_down:        { label: "Грав. Вниз",      color: "#38bdf8", chevrons: 0, spd: 1 },
+      spd_1:            { label: "1x",              color: "#38bdf8", chevrons: 1, spd: 1 },
+      spd_1_3:          { label: "1.3x",            color: "#22c55e", chevrons: 2, spd: 1.3 },
+      spd_1_6:          { label: "1.6x",            color: "#ef4444", chevrons: 3, spd: 1.6 },
+      spd_2:            { label: "2x",              color: "#f97316", chevrons: 3, spd: 2 },
+      spd_5:            { label: "5x",              color: "#eab308", chevrons: 3, spd: 5 },
+      spd_10:           { label: "10x",             color: "#a855f7", chevrons: 3, spd: 10 },
+      spd_25:           { label: "25x",             color: "#ff0055", chevrons: 3, spd: 25 },
+      trig_move:        { label: "Move",            color: "#a855f7", chevrons: 0, spd: 1 },
+      trig_alpha:       { label: "Alpha",           color: "#38bdf8", chevrons: 0, spd: 1 },
+      trig_toggle:      { label: "Toggle",          color: "#f43f5e", chevrons: 0, spd: 1 },
+      trig_pulse:       { label: "Pulse",           color: "#ec4899", chevrons: 0, spd: 1 },
+      trig_bg:          { label: "Color BG",        color: "#3b82f6", chevrons: 0, spd: 1 },
+      trig_grd:         { label: "Color GRD",       color: "#10b981", chevrons: 0, spd: 1 },
+      trig_spawn:       { label: "Spawn",           color: "#f59e0b", chevrons: 0, spd: 1 },
+      trig_shake:       { label: "Shake",           color: "#ef4444", chevrons: 0, spd: 1 },
+      trig_speed:       { label: "Speed",           color: "#06b6d4", chevrons: 0, spd: 1 }
+    };
+    return map[type] || { label: type, color: "#64748b", chevrons: 0, spd: 1 };
+  }
+
+  function getSawRadiusFactor(type) {
+    if (type === "saw_small") return 0.34;
+    if (type === "saw_large") return 0.82;
+    return 0.52;
+  }
+
+  function drawSawShape(c, r, teeth) {
+    c.save();
+    c.fillStyle = "#0f172a";
+    c.strokeStyle = "#38bdf8";
+    c.lineWidth = 2;
+    c.beginPath();
+    for (var i = 0; i < teeth * 2; i++) {
+      var rad = i % 2 === 0 ? r : r * 0.72;
+      var ang = (i * Math.PI) / teeth;
+      var px = Math.cos(ang) * rad;
+      var py = Math.sin(ang) * rad;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.fill();
+    c.stroke();
+
+    c.fillStyle = "#f43f5e";
+    c.beginPath();
+    c.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = "#fff";
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.restore();
+  }
+
+  function drawSpikeShape(c, w, h, kind) {
+    c.save();
+    c.fillStyle = "#1e1b4b";
+    c.strokeStyle = "#f43f5e";
+    c.lineWidth = 2;
+
+    if (kind === "spike_double") {
+      var offsets = [-w * 0.22, w * 0.22];
+      offsets.forEach(function(ox) {
+        c.beginPath();
+        c.moveTo(ox, -h * 0.42);
+        c.lineTo(ox + w * 0.22, h * 0.45);
+        c.lineTo(ox - w * 0.22, h * 0.45);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      });
+      c.restore();
+      return;
+    }
+
+    if (kind === "spike_ceil") {
+      c.beginPath();
+      c.moveTo(0, h * 0.52);
+      c.lineTo(w * 0.42, -h * 0.48);
+      c.lineTo(-w * 0.42, -h * 0.48);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.restore();
+      return;
+    }
+
+    var tipY = kind === "spike_tall" ? -h * 0.65 : kind === "spike_small" ? -h * 0.1 : -h * 0.45;
+    var baseY = h * 0.45;
+    var halfW = kind === "spike_small" ? w * 0.32 : w * 0.45;
+    c.beginPath();
+    c.moveTo(0, tipY);
+    c.lineTo(halfW, baseY);
+    c.lineTo(-halfW, baseY);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    c.restore();
+  }
+
+  function drawDecoShape(c, w, h, type) {
+    c.save();
+    if (type === "deco_neon_bar") {
+      c.strokeStyle = "#00e5ff";
+      c.lineWidth = Math.max(3, w * 0.12);
+      c.shadowColor = "#00e5ff";
+      c.shadowBlur = 12;
+      c.beginPath();
+      c.moveTo(-w * 0.48, 0);
+      c.lineTo(w * 0.48, 0);
+      c.stroke();
+    } else if (type === "deco_neon_ring") {
+      c.strokeStyle = "#e879f9";
+      c.lineWidth = Math.max(2, w * 0.07);
+      c.shadowColor = "#e879f9";
+      c.shadowBlur = 12;
+      c.beginPath();
+      c.arc(0, 0, w * 0.42, 0, Math.PI * 2);
+      c.stroke();
+    } else if (type === "deco_neon_cross") {
+      c.strokeStyle = "#22d3ee";
+      c.lineWidth = Math.max(2.5, w * 0.09);
+      c.shadowColor = "#22d3ee";
+      c.shadowBlur = 12;
+      c.beginPath();
+      c.moveTo(-w * 0.38, 0); c.lineTo(w * 0.38, 0);
+      c.moveTo(0, -h * 0.38); c.lineTo(0, h * 0.38);
+      c.stroke();
+    } else if (type === "deco_neon_diamond") {
+      c.strokeStyle = "#f472b6";
+      c.lineWidth = Math.max(2.2, w * 0.08);
+      c.shadowColor = "#f472b6";
+      c.shadowBlur = 12;
+      c.beginPath();
+      c.moveTo(0, -h * 0.44);
+      c.lineTo(w * 0.44, 0);
+      c.lineTo(0, h * 0.44);
+      c.lineTo(-w * 0.44, 0);
+      c.closePath();
+      c.stroke();
+    } else if (type === "deco_neon_grid") {
+      c.strokeStyle = "#4ade80";
+      c.lineWidth = Math.max(2, w * 0.06);
+      c.shadowColor = "#4ade80";
+      c.shadowBlur = 10;
+      c.strokeRect(-w * 0.4, -h * 0.4, w * 0.8, h * 0.8);
+      c.beginPath();
+      c.moveTo(-w * 0.4, -h * 0.4); c.lineTo(w * 0.4, h * 0.4);
+      c.moveTo(w * 0.4, -h * 0.4); c.lineTo(-w * 0.4, h * 0.4);
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function drawPortalShape(c, w, h, type, color, chevrons) {
+    c.save();
+    c.translate(w / 2, h / 2);
+
+    if (type.indexOf("portal_") === 0 || type.indexOf("grav_") === 0) {
+      c.fillStyle = color + "2b";
+      c.strokeStyle = color;
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.ellipse(0, 0, w * 0.24, h * 0.44, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.ellipse(0, 0, w * 0.13, h * 0.28, 0, 0, Math.PI * 2);
+      c.stroke();
+
+      c.fillStyle = "#fff";
+      c.font = "bold 8px sans-serif";
+      c.textAlign = "center";
+      var label = type === "grav_up" ? "↑" : type === "grav_down" ? "↓" : type.replace("portal_", "").slice(0, 2).toUpperCase();
+      c.fillText(label, 0, 3);
+    } else if (type.indexOf("spd_") === 0) {
+      var meta = getObjectMeta(type);
+      for (var i = 0; i < chevrons; i++) {
+        var ox = (i - (chevrons - 1) / 2) * (w * 0.16);
+        c.strokeStyle = i === chevrons - 1 ? "#ffffff" : color;
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(ox - w * 0.08, -h * 0.22);
+        c.lineTo(ox + w * 0.07, 0);
+        c.lineTo(ox - w * 0.08, h * 0.22);
+        c.stroke();
+      }
+      c.fillStyle = "#fde047";
+      c.font = "bold 8px sans-serif";
+      c.textAlign = "center";
+      c.fillText(meta.spd + "x", 0, h * 0.44);
+    }
+    c.restore();
+  }
+
+  function drawCatalogIcon(cv, item) {
+    var c = cv.getContext("2d");
+    var w = cv.width, h = cv.height;
+    c.clearRect(0, 0, w, h);
+    var meta = getObjectMeta(item.type);
+
+    if (item.type.indexOf("portal_") === 0 || item.type.indexOf("grav_") === 0 || item.type.indexOf("spd_") === 0) {
+      drawPortalShape(c, w, h, item.type, meta.color, meta.chevrons);
+    } else if (item.type.indexOf("spike") === 0) {
+      c.save();
+      c.translate(w / 2, h / 2);
+      drawSpikeShape(c, w * 0.9, h * 0.9, item.type);
+      c.restore();
+    } else if (item.type.indexOf("saw") === 0) {
+      c.save();
+      c.translate(w / 2, h / 2);
+      var rFac = item.type === "saw_small" ? 0.28 : item.type === "saw_large" ? 0.46 : 0.38;
+      drawSawShape(c, w * rFac, 8);
+      c.restore();
+    } else if (item.type.indexOf("deco_") === 0) {
+      c.save();
+      c.translate(w / 2, h / 2);
+      drawDecoShape(c, w * 0.88, h * 0.88, item.type);
+      c.restore();
+    } else if (item.type.indexOf("orb") === 0) {
+      var oCol = getOrbColor(item.type);
+      c.fillStyle = oCol;
+      c.beginPath();
+      c.arc(w / 2, h / 2, 7.5, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = item.type === "orb_black" ? "#a855f7" : "#ffffff";
+      c.lineWidth = 1.8;
+      c.stroke();
+    } else if (item.type.indexOf("pad") === 0) {
+      var pCol = getPadColor(item.type);
+      c.fillStyle = pCol;
+      c.fillRect(5, h - 9, w - 10, 4.5);
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 1.2;
+      c.strokeRect(5, h - 9, w - 10, 4.5);
+    } else if (item.type === "slab") {
+      c.fillStyle = "#2563eb";
+      c.strokeStyle = "#93c5fd";
+      c.lineWidth = 1.6;
+      c.fillRect(5, h / 2, w - 10, h / 2 - 4);
+      c.strokeRect(5, h / 2, w - 10, h / 2 - 4);
+    } else if (item.type === "block") {
+      var pat = get2KPattern(c, BLOCK_TEXTURES[state.edTexIndex % BLOCK_TEXTURES.length].id);
+      c.fillStyle = pat || "#1e3a8a";
+      c.strokeStyle = "#38bdf8";
+      c.lineWidth = 1.8;
+      c.fillRect(5, 4, w - 10, h - 8);
+      c.strokeRect(5, 4, w - 10, h - 8);
+    } else {
+      c.fillStyle = meta.color;
+      c.fillRect(5, 4, w - 10, h - 8);
+      c.fillStyle = "#fff";
+      c.font = "bold 7px sans-serif";
+      c.textAlign = "center";
+      c.fillText(item.type.replace("trig_", "").toUpperCase(), w / 2, h / 2 + 3);
+    }
+  }
 
   var MODES = [
     { id: "cube",   name: "Куб",     ceiling: false },
@@ -627,21 +1391,46 @@
   ];
 
   var OFFICIAL_LEVELS = [
-    { id: "lvl1", name: "Stereo Neon", diff: "Easy • 2★", stars: 2, bg: 0, speed: 1, len: 95 },
-    { id: "lvl2", name: "Back On Track", diff: "Normal • 3★", stars: 3, bg: 1, speed: 1, len: 110 },
-    { id: "lvl3", name: "Polargeist", diff: "Hard • 4★", stars: 4, bg: 2, speed: 1.15, len: 125 },
-    { id: "lvl4", name: "Dry Out", diff: "Hard • 5★", stars: 5, bg: 3, speed: 1.15, len: 135 },
-    { id: "lvl5", name: "Base After Base", diff: "Harder • 6★", stars: 6, bg: 0, speed: 1.3, len: 150 },
-    { id: "lvl6", name: "Geometrical Dominator", diff: "Insane • 9★", stars: 9, bg: 1, speed: 1.3, len: 175 }
+    { id: "lvl1", name: "Stereo Neon", stars: 2, bg: 0, speed: 1, len: 95 },
+    { id: "lvl2", name: "Back On Track", stars: 3, bg: 1, speed: 1, len: 110 },
+    { id: "lvl3", name: "Polargeist", stars: 4, bg: 2, speed: 1.15, len: 125 },
+    { id: "lvl4", name: "Dry Out", stars: 5, bg: 3, speed: 1.15, len: 135 },
+    { id: "lvl5", name: "Base After Base", stars: 6, bg: 0, speed: 1.3, len: 150 },
+    { id: "lvl6", name: "Geometrical Dominator", stars: 9, bg: 1, speed: 1.3, len: 175 },
+    { id: "lvl7", name: "Neon Cataclysm", stars: 10, bg: 3, speed: 1.45, len: 190 }
   ];
 
   var ED_CATALOG = {
     blocks: [
-      { type: "block", label: "Блок", color: "#1e3a8a" },
-      { type: "slab",  label: "Плита", color: "#2563eb" },
-      { type: "spike", label: "Шип", color: "#ef4444" },
-      { type: "orb",   label: "Сфера", color: "#facc15" },
-      { type: "pad",   label: "Батут", color: "#f97316" }
+      { type: "block",        label: "Блок",         color: "#1e3a8a" },
+      { type: "slab",         label: "Плита",        color: "#2563eb" },
+      { type: "spike",        label: "Шип",          color: "#ef4444" },
+      { type: "spike_small",  label: "Малый шип",    color: "#fb7185" },
+      { type: "spike_tall",   label: "Длин. шип",    color: "#e11d48" },
+      { type: "spike_double", label: "Двойной шип",  color: "#dc2626" },
+      { type: "spike_ceil",   label: "Потолоч. шип", color: "#f43f5e" },
+      { type: "saw_small",    label: "Малая пила",   color: "#7dd3fc" },
+      { type: "saw",          label: "Пила",         color: "#38bdf8" },
+      { type: "saw_large",    label: "Большая пила", color: "#0284c7" }
+    ],
+    padsOrbs: [
+      { type: "pad",        label: "Жёлтый пад",   color: "#f97316" },
+      { type: "pad_blue",   label: "Синий пад",    color: "#3b82f6" },
+      { type: "pad_red",    label: "Красный пад",  color: "#ef4444" },
+      { type: "pad_purple", label: "Фиол. пад",    color: "#a855f7" },
+      { type: "orb_yellow", label: "Жёлтый орб",   color: "#facc15" },
+      { type: "orb_blue",   label: "Синий орб",    color: "#3b82f6" },
+      { type: "orb_purple", label: "Фиол. орб",    color: "#a855f7" },
+      { type: "orb_black",  label: "Чёрный орб",   color: "#1e293b" },
+      { type: "orb_green",  label: "Зелёный орб",  color: "#22c55e" },
+      { type: "orb_red",    label: "Красный орб",  color: "#ef4444" }
+    ],
+    deco: [
+      { type: "deco_neon_bar",     label: "Неон полоса", color: "#00e5ff" },
+      { type: "deco_neon_ring",    label: "Неон кольцо", color: "#e879f9" },
+      { type: "deco_neon_cross",   label: "Неон крест",  color: "#22d3ee" },
+      { type: "deco_neon_diamond", label: "Неон ромб",   color: "#f472b6" },
+      { type: "deco_neon_grid",    label: "Неон рамка",  color: "#4ade80" }
     ],
     portals: [
       { type: "portal_cube",   label: "Портал Куб", color: "#22c55e" },
@@ -653,9 +1442,13 @@
       { type: "portal_spider", label: "Портал Паук", color: "#a855f7" },
       { type: "grav_up",       label: "Грав. Вверх", color: "#facc15" },
       { type: "grav_down",     label: "Грав. Вниз", color: "#38bdf8" },
-      { type: "spd_1",         label: "Скор. 1x", color: "#38bdf8" },
-      { type: "spd_2",         label: "Скор. 1.3x", color: "#22c55e" },
-      { type: "spd_3",         label: "Скор. 1.6x", color: "#ef4444" }
+      { type: "spd_1",         label: "1x", color: "#38bdf8" },
+      { type: "spd_1_3",       label: "1.3x", color: "#22c55e" },
+      { type: "spd_1_6",       label: "1.6x", color: "#ef4444" },
+      { type: "spd_2",         label: "2x", color: "#f97316" },
+      { type: "spd_5",         label: "5x", color: "#eab308" },
+      { type: "spd_10",        label: "10x", color: "#a855f7" },
+      { type: "spd_25",        label: "25x", color: "#ff0055" }
     ],
     triggers: [
       { type: "trig_move",   label: "Move",      color: "#a855f7" },
@@ -669,8 +1462,77 @@
       { type: "trig_speed",  label: "Speed",     color: "#06b6d4" }
     ]
   };
-var state = {
+
+  var audioCtx = null;
+  function playSfx(kind) {
+    if (!state.soundEnabled) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      var now = audioCtx.currentTime;
+      if (kind === "jump") {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(560, now + 0.08);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.start(now); osc.stop(now + 0.09);
+      } else if (kind === "portal") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.14);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.start(now); osc.stop(now + 0.15);
+      } else if (kind === "pad" || kind === "orb") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.11);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
+      } else if (kind === "checkpoint") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.setValueAtTime(880, now + 0.06);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.14);
+      } else if (kind === "death") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.24);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now); osc.stop(now + 0.25);
+      } else if (kind === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(554.37, now + 0.08);
+        osc.frequency.setValueAtTime(659.25, now + 0.16);
+        osc.frequency.setValueAtTime(880, now + 0.24);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.start(now); osc.stop(now + 0.42);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.start(now); osc.stop(now + 0.04);
+      }
+    } catch (e) {}
+  }
+
+  var state = {
     mode: "menu",
+    soundEnabled: true,
     cloudOnline: false,
     user: null,
     accTab: "login",
@@ -679,53 +1541,299 @@ var state = {
     col2: "#00e5ff",
     progress: {},
     onlineLevels: [],
+    hardestTop: DEFAULT_HARDEST_TOP.slice(),
+    editingTopIdx: null,
+    ratingLevelId: null,
     curLevel: null,
     isTestPlay: false,
+    practiceMode: false,
+    checkpoint: null,
     levelObjects: [],
     attempt: 1,
     holding: false,
     justPressed: false,
     player: { x: 0, y: 0, vy: 0, rot: 0, gMode: "cube", grav: 1, speed: 1, onGround: true, dead: false, deadTimer: 0, trail: [] },
+    particles: [],
     camX: 0,
     camY: 0,
     shakeTime: 0,
+    shakePower: 8,
     bgColorOverride: null,
     grdColorOverride: null,
     pulseAlpha: 0,
     edObjects: [],
+    edClipboard: [],
+    edPasteStreak: 0,
     edCamX: 0,
     edCamY: 0,
+    edTargetCamX: 0,
+    edTargetCamY: 0,
     edZoom: 1,
+    edTexIndex: 0,
+    edDecoLayer: "back",
     edTool: "build",
+    edSwipeEnabled: false,
     edCat: "blocks",
     edSelectedCatalog: ED_CATALOG.blocks[0],
-    edSelectedObj: null,
+    edSelectedObjs: [],
     edBg: 0,
+    edSettings: { startMode: "cube", startSpeed: 1, musicTrack: "pulse" },
+    edPointerDown: false,
     edPanning: false,
-    edLastPtr: { x: 0, y: 0 }
+    edFreeMoving: false,
+    edLastPtr: { x: 0, y: 0 },
+    edLastCell: { x: -1, y: -1 },
+    edObjMoveAccum: 0,
+    keysDown: {}
   };
 
+  function populateDifficultySelects() {
+    var filterSel = document.getElementById("onlineDiffFilter");
+    if (filterSel && filterSel.options.length <= 1) {
+      DIFFICULTIES.forEach(function(d) {
+        var opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.label;
+        filterSel.appendChild(opt);
+      });
+    }
+
+    var topDiffSel = document.getElementById("topDiffSelect");
+    var rateDiffSel = document.getElementById("rateDiffSelect");
+    [topDiffSel, rateDiffSel].forEach(function(sel) {
+      if (sel && sel.options.length === 0) {
+        DIFFICULTIES.forEach(function(d) {
+          var opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = d.label;
+          sel.appendChild(opt);
+        });
+      }
+    });
+
+    var topStarsSel = document.getElementById("topStarsSelect");
+    var rateStarsSel = document.getElementById("rateStarsSelect");
+    [topStarsSel, rateStarsSel].forEach(function(sel) {
+      if (sel && sel.options.length === 0) {
+        for (var s = 1; s <= 10; s++) {
+          var opt = document.createElement("option");
+          opt.value = String(s);
+          opt.textContent = s + " ★";
+          sel.appendChild(opt);
+        }
+      }
+    });
+
+    if (topDiffSel) {
+      topDiffSel.onchange = function() { drawDiffFace(document.getElementById("topDiffFacePreview"), topDiffSel.value); };
+    }
+    if (rateDiffSel) {
+      rateDiffSel.onchange = function() { drawDiffFace(document.getElementById("rateDiffFacePreview"), rateDiffSel.value); };
+    }
+  }
+  populateDifficultySelects();
+
+  function getPrimarySelectedObj() {
+    return state.edSelectedObjs.length > 0 ? state.edSelectedObjs[state.edSelectedObjs.length - 1] : null;
+  }
+
+  function setSingleSelectedObj(obj) {
+    state.edSelectedObjs = obj ? [obj] : [];
+  }
+
+  function toggleSelectedObj(obj) {
+    var idx = state.edSelectedObjs.indexOf(obj);
+    if (idx === -1) state.edSelectedObjs.push(obj);
+    else state.edSelectedObjs.splice(idx, 1);
+  }
+
+  function isSoleAdminUser(u) {
+    return !!(u && u.name === SOLE_ADMIN_NICK);
+  }
+
+  function normalizeUser(u, fallbackName) {
+    if (!u || typeof u !== "object") return null;
+    var cleanName = String(u.name || fallbackName || "").trim();
+    if (!cleanName || cleanName === "undefined" || cleanName === "null") return null;
+    var allowedAdmin = cleanName === SOLE_ADMIN_NICK ? !!u.isAdmin : false;
+    return { name: cleanName, isAdmin: allowedAdmin };
+  }
+
+  function mergeProgress(localProg, cloudProg) {
+    var out = Object.assign({}, localProg || {});
+    if (cloudProg && typeof cloudProg === "object") {
+      for (var k in cloudProg) {
+        var cItem = cloudProg[k] || {};
+        var lItem = out[k] || {};
+        var bestPct = Math.max(Number(lItem.pct) || 0, Number(cItem.pct) || 0);
+        var bestStars = Math.max(Number(lItem.stars) || 0, Number(cItem.stars) || 0);
+        out[k] = { pct: bestPct, stars: bestStars };
+      }
+    }
+    return out;
+  }
+
   try {
-    var saved = JSON.parse(localStorage.getItem("gd_neon_save_v048") || "{}");
+    var saved = JSON.parse(localStorage.getItem("gd_neon_save_v090") || localStorage.getItem("gd_neon_save_v080") || "{}");
+    if (typeof saved.soundEnabled === "boolean") state.soundEnabled = saved.soundEnabled;
     if (saved.iconId) state.iconId = saved.iconId;
     if (saved.col1) state.col1 = saved.col1;
     if (saved.col2) state.col2 = saved.col2;
-    if (saved.progress) state.progress = saved.progress;
+    if (saved.progress) state.progress = mergeProgress(state.progress, saved.progress);
+    if (Array.isArray(saved.hardestTop) && saved.hardestTop.length) state.hardestTop = saved.hardestTop;
     if (saved.edObjects) state.edObjects = saved.edObjects;
-    if (saved.user) state.user = saved.user;
+    if (typeof saved.edTexIndex === "number") state.edTexIndex = saved.edTexIndex;
+    if (saved.edDecoLayer === "front" || saved.edDecoLayer === "back") state.edDecoLayer = saved.edDecoLayer;
+    if (saved.edSettings) state.edSettings = Object.assign(state.edSettings, saved.edSettings);
+    var restoredUser = normalizeUser(saved.user);
+    if (restoredUser) {
+      if (!isSoleAdminUser(restoredUser) && state.iconId >= 83) state.iconId = 1;
+      state.user = restoredUser;
+    }
+    if (!isSoleAdminUser(state.user) && state.iconId >= 83) {
+      state.iconId = 1;
+    }
   } catch (e) {}
 
   function saveLocal() {
     try {
-      localStorage.setItem("gd_neon_save_v048", JSON.stringify({
+      localStorage.setItem("gd_neon_save_v090", JSON.stringify({
+        soundEnabled: state.soundEnabled,
         iconId: state.iconId,
         col1: state.col1,
         col2: state.col2,
         progress: state.progress,
+        hardestTop: state.hardestTop,
         edObjects: state.edObjects,
-        user: state.user
+        edTexIndex: state.edTexIndex,
+        edDecoLayer: state.edDecoLayer,
+        edSettings: state.edSettings,
+        user: normalizeUser(state.user)
       }));
     } catch (e) {}
+  }
+
+  function syncProgressCloud() {
+    var u = normalizeUser(state.user);
+    if (!u) return;
+    var key = encodeURIComponent(u.name).replace(/\./g, "%2E");
+    fbRequest("accounts/" + key + "/progress", "PUT", state.progress).catch(function(){});
+  }
+
+  function updateSoundButton() {
+    var b = document.getElementById("topSoundBtn");
+    if (!b) return;
+    b.textContent = state.soundEnabled ? "🔊 Звук: ВКЛ" : "🔇 Звук: ВЫКЛ";
+  }
+
+  function updateTexButton() {
+    var btn = document.getElementById("edTexBtn");
+    if (!btn) return;
+    var tex = BLOCK_TEXTURES[state.edTexIndex % BLOCK_TEXTURES.length];
+    btn.textContent = "🧱 " + tex.name;
+    renderTexPreview();
+  }
+
+  function updateDecoLayerButton() {
+    var btn = document.getElementById("edDecoLayerBtn");
+    if (!btn) return;
+    var isFront = state.edDecoLayer === "front";
+    btn.textContent = isFront ? "🎭 Слой: Передний" : "🎭 Слой: Задний";
+    btn.className = isFront ? "btn btn-orange btn-sm" : "btn btn-purple btn-sm";
+  }
+
+  function updateSwipeButton() {
+    var btn = document.getElementById("toolSwipeBtn");
+    if (!btn) return;
+    if (state.edSwipeEnabled) {
+      btn.className = "btn btn-green btn-sm";
+      btn.textContent = "🖌 Swipe: ВКЛ [2]";
+    } else {
+      btn.className = "btn btn-dark btn-sm";
+      btn.textContent = "🖌 Swipe: ВЫКЛ [2]";
+    }
+  }
+
+  function getObjGroups(obj) {
+    if (!obj) return [1];
+    if (Array.isArray(obj.groups) && obj.groups.length) return obj.groups;
+    return [obj.gid || 1];
+  }
+
+  function updateGroupButton() {
+    var btn = document.getElementById("edGroupQuickBtn");
+    if (!btn) return;
+    if (state.edSelectedObjs.length > 1) {
+      btn.textContent = "👥 Edit Group (" + state.edSelectedObjs.length + " шт.) [G]";
+      return;
+    }
+    var gs = getObjGroups(getPrimarySelectedObj());
+    btn.textContent = "👥 Edit Group [" + gs.join(",") + "]";
+  }
+
+  function copySelectedObject() {
+    if (!state.edSelectedObjs.length) return;
+    state.edClipboard = JSON.parse(JSON.stringify(state.edSelectedObjs));
+    state.edPasteStreak = 0;
+  }
+
+  function pasteCopiedObject() {
+    if (!state.edClipboard || !state.edClipboard.length) return;
+    state.edPasteStreak += 1;
+    var step = TILE * state.edZoom;
+    var baseX = Math.max(0, Math.round((state.edCamX + step * 4) / step));
+    var minX = state.edClipboard.reduce(function(m, o) { return Math.min(m, o.x || 0); }, Infinity);
+    var offsetX = state.edPasteStreak;
+    var pasted = [];
+
+    state.edClipboard.forEach(function(item) {
+      var clone = JSON.parse(JSON.stringify(item));
+      var relX = (item.x || 0) - minX;
+      clone.x = +(baseX + offsetX + relX).toFixed(2);
+      clone.y = +Math.max(0, item.y || 0).toFixed(2);
+      state.edObjects.push(clone);
+      pasted.push(clone);
+    });
+
+    state.edSelectedObjs = pasted;
+    var lastClone = pasted[pasted.length - 1];
+    if (lastClone && lastClone.type.indexOf("deco_") === 0) {
+      state.edDecoLayer = lastClone.layer === "front" ? "front" : "back";
+      updateDecoLayerButton();
+    }
+    updateGroupButton();
+    saveLocal();
+  }
+
+  function updatePracticeUI() {
+    var pBtn = document.getElementById("hudPracticeBtn");
+    var cBtn = document.getElementById("hudChkBtn");
+    if (!pBtn || !cBtn) return;
+    if (state.practiceMode) {
+      pBtn.className = "btn btn-green btn-sm";
+      pBtn.textContent = "◇ Практика: ВКЛ";
+      cBtn.classList.remove("hidden");
+    } else {
+      pBtn.className = "btn btn-dark btn-sm";
+      pBtn.textContent = "◇ Практика: ВЫКЛ";
+      cBtn.classList.add("hidden");
+    }
+  }
+
+  function spawnParticles(gx, gy, count, color) {
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 2 + Math.random() * 8;
+      state.particles.push({
+        x: gx + 0.5,
+        y: gy + 0.5,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.45 + Math.random() * 0.25,
+        maxLife: 0.7,
+        color: color || state.col1
+      });
+    }
   }
 
   function updateCloudBadge() {
@@ -782,7 +1890,7 @@ var state = {
     });
   }
 
-  var SCREENS = ["menuScreen", "levelsScreen", "garageScreen", "creatorScreen", "onlineScreen", "accountScreen", "codeScreen", "trigModal"];
+  var SCREENS = ["menuScreen", "levelsScreen", "garageScreen", "creatorScreen", "hardestTopScreen", "topEditModal", "rateModal", "onlineScreen", "accountScreen", "codeScreen", "edPauseModal", "lvlSettingsModal", "trigModal"];
   function showScreen(id) {
     for (var i = 0; i < SCREENS.length; i++) {
       var s = SCREENS[i];
@@ -803,12 +1911,17 @@ var state = {
       topBar.classList.add("hidden");
       gameHud.classList.remove("hidden");
       editorUI.classList.add("hidden");
+      updatePracticeUI();
     } else if (id === "EDITOR") {
       state.mode = "editor";
       cv.classList.add("interactive");
       topBar.classList.add("hidden");
       gameHud.classList.add("hidden");
       editorUI.classList.remove("hidden");
+      updateTexButton();
+      updateDecoLayerButton();
+      updateSwipeButton();
+      updateGroupButton();
       renderEditorCatalog();
     } else {
       state.mode = "menu";
@@ -819,11 +1932,52 @@ var state = {
     }
   }
 
+  function populateSpeedSelect() {
+    var sel = document.getElementById("setStartSpeed");
+    if (!sel || sel.options.length) return;
+    SPEED_VALUES.forEach(function(sp) {
+      var opt = document.createElement("option");
+      opt.value = sp;
+      opt.textContent = sp + "x";
+      sel.appendChild(opt);
+    });
+  }
+  populateSpeedSelect();
+
+  function openEdPauseModal() {
+    var maxX = state.edObjects.reduce(function(m, o) { return Math.max(m, o.x); }, 25) + 12;
+    var avgSpd = Math.max(0.5, Number(state.edSettings.startSpeed) || 1);
+    var estSec = (maxX / (10.4 * avgSpd)).toFixed(1);
+    document.getElementById("edPauseObjs").textContent = "Объектов на уровне: " + state.edObjects.length;
+    document.getElementById("edPauseTime").textContent = "Примерное время уровня: ~" + estSec + " сек";
+    var modeObj = MODES.find(function(m) { return m.id === state.edSettings.startMode; }) || MODES[0];
+    document.getElementById("edPauseStartInfo").textContent =
+      "Старт: " + modeObj.name + " • Скорость " + avgSpd + "x • Трек: " + state.edSettings.musicTrack;
+    document.getElementById("edPauseModal").classList.remove("hidden");
+  }
+
+  function openLevelSettingsModal() {
+    document.getElementById("edPauseModal").classList.add("hidden");
+    document.getElementById("setStartMode").value = state.edSettings.startMode || "cube";
+    document.getElementById("setStartSpeed").value = String(state.edSettings.startSpeed || 1);
+    document.getElementById("setMusicTrack").value = state.edSettings.musicTrack || "pulse";
+    document.getElementById("lvlSettingsModal").classList.remove("hidden");
+  }
+
+  function saveLevelSettingsModal() {
+    state.edSettings.startMode = document.getElementById("setStartMode").value;
+    state.edSettings.startSpeed = parseFloat(document.getElementById("setStartSpeed").value) || 1;
+    state.edSettings.musicTrack = document.getElementById("setMusicTrack").value;
+    saveLocal();
+    document.getElementById("lvlSettingsModal").classList.add("hidden");
+  }
+
   document.addEventListener("click", function(e) {
     var target = e.target;
     while (target && target !== document) {
       if (target.getAttribute && target.getAttribute("data-act")) {
         e.preventDefault();
+        playSfx("click");
         handleAction(target.getAttribute("data-act"));
         return;
       }
@@ -831,11 +1985,45 @@ var state = {
     }
   });
 
+  function shiftSelectedObjs(dx, dy) {
+    if (!state.edSelectedObjs.length) return;
+    state.edSelectedObjs.forEach(function(o) {
+      o.x = Math.max(0, +(o.x + dx).toFixed(2));
+      o.y = Math.max(0, +(o.y + dy).toFixed(2));
+    });
+    saveLocal();
+  }
+
   function handleAction(act) {
-    if (act === "goMenu") { showScreen("menuScreen"); updateTopUI(); }
+    if (act === "toggleSound") {
+      state.soundEnabled = !state.soundEnabled;
+      updateSoundButton();
+      saveLocal();
+    }
+    else if (act === "togglePractice") {
+      state.practiceMode = !state.practiceMode;
+      if (!state.practiceMode) state.checkpoint = null;
+      updatePracticeUI();
+    }
+    else if (act === "placeCheckpoint") {
+      var p = state.player;
+      state.checkpoint = {
+        x: p.x, y: p.y, vy: p.vy, rot: p.rot,
+        gMode: p.gMode, grav: p.grav, speed: p.speed
+      };
+      playSfx("checkpoint");
+    }
+    else if (act === "goMenu") { showScreen("menuScreen"); updateTopUI(); }
     else if (act === "openGarage") { renderGarage(); showScreen("garageScreen"); }
     else if (act === "openLevels") { renderLevels(); showScreen("levelsScreen"); }
     else if (act === "openCreator") { showScreen("creatorScreen"); }
+    else if (act === "openHardestTop") { showScreen("hardestTopScreen"); loadHardestTop(); }
+    else if (act === "refreshHardestTop") { loadHardestTop(); }
+    else if (act === "openAddTopEntry") { openTopModal(null); }
+    else if (act === "closeTopModal") { document.getElementById("topEditModal").classList.add("hidden"); }
+    else if (act === "saveTopModal") { saveTopModal(); }
+    else if (act === "closeRateModal") { document.getElementById("rateModal").classList.add("hidden"); }
+    else if (act === "saveRateModal") { saveRateModal(); }
     else if (act === "openOnline") { showScreen("onlineScreen"); loadOnlineLevels(); }
     else if (act === "refreshOnline") { loadOnlineLevels(); }
     else if (act === "openAccount") { renderAccount(); showScreen("accountScreen"); }
@@ -843,13 +2031,18 @@ var state = {
     else if (act === "accModeReg") { state.accTab = "reg"; renderAccount(); }
     else if (act === "submitAccount") { submitAccount(); }
     else if (act === "checkPin") { checkAdminPin(); }
-    else if (act === "logoutAccount") { state.user = null; saveLocal(); renderAccount(); updateTopUI(); }
+    else if (act === "logoutAccount") {
+      state.user = null;
+      if (state.iconId >= 83) state.iconId = 1;
+      saveLocal(); renderAccount(); updateTopUI();
+    }
     else if (act === "openCodeModal") { document.getElementById("codeTextarea").value = ""; showScreen("codeScreen"); }
     else if (act === "closeCodeModal") { showScreen("creatorScreen"); }
     else if (act === "copyLevelCode") {
       var code = btoa(unescape(encodeURIComponent(JSON.stringify({
         name: document.getElementById("edLevelName").value || "Уровень",
         bg: state.edBg,
+        settings: state.edSettings,
         objs: state.edObjects
       }))));
       document.getElementById("codeTextarea").value = code;
@@ -861,38 +2054,87 @@ var state = {
         var raw = document.getElementById("codeTextarea").value.trim();
         var data = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (!Array.isArray(data.objs)) throw new Error();
-        startPlayLevel({ name: data.name || "Импорт", bg: data.bg || 0, objs: data.objs, isCustom: true }, false);
+        startPlayLevel({
+          name: data.name || "Импорт",
+          bg: data.bg || 0,
+          settings: data.settings || state.edSettings,
+          objs: data.objs,
+          isCustom: true
+        }, false);
       } catch (e) {
         alert("Неверный код уровня!");
       }
     }
+    else if (act === "openEdPause") { openEdPauseModal(); }
+    else if (act === "closeEdPause") { document.getElementById("edPauseModal").classList.add("hidden"); }
+    else if (act === "openLevelSettings") { openLevelSettingsModal(); }
+    else if (act === "closeLevelSettings") { document.getElementById("lvlSettingsModal").classList.add("hidden"); }
+    else if (act === "saveLevelSettings") { saveLevelSettingsModal(); }
     else if (act === "openEditor") { showScreen("EDITOR"); }
-    else if (act === "exitEditor") { saveLocal(); showScreen("creatorScreen"); }
+    else if (act === "exitEditor") {
+      document.getElementById("edPauseModal").classList.add("hidden");
+      saveLocal();
+      showScreen("creatorScreen");
+    }
     else if (act === "edZoomIn") { state.edZoom = Math.min(2.2, +(state.edZoom + 0.2).toFixed(1)); document.getElementById("edZoomLbl").textContent = Math.round(state.edZoom * 100) + "%"; }
     else if (act === "edZoomOut") { state.edZoom = Math.max(0.5, +(state.edZoom - 0.2).toFixed(1)); document.getElementById("edZoomLbl").textContent = Math.round(state.edZoom * 100) + "%"; }
-    else if (act === "edClear") { if (confirm("Очистить уровень?")) { state.edObjects = []; state.edSelectedObj = null; saveLocal(); } }
+    else if (act === "edTexCycle") {
+      state.edTexIndex = (state.edTexIndex + 1) % BLOCK_TEXTURES.length;
+      if (state.edSelectedObjs.length) {
+        state.edSelectedObjs.forEach(function(o) { o.tex = BLOCK_TEXTURES[state.edTexIndex].id; });
+      }
+      updateTexButton();
+      renderEditorCatalog();
+      saveLocal();
+    }
+    else if (act === "edDecoLayerCycle") {
+      state.edDecoLayer = state.edDecoLayer === "back" ? "front" : "back";
+      if (state.edSelectedObjs.length) {
+        state.edSelectedObjs.forEach(function(o) {
+          if (o.type.indexOf("deco_") === 0) o.layer = state.edDecoLayer;
+        });
+      }
+      updateDecoLayerButton();
+      saveLocal();
+    }
+    else if (act === "edClear") { if (confirm("Очистить уровень?")) { state.edObjects = []; state.edSelectedObjs = []; updateGroupButton(); saveLocal(); } }
     else if (act === "edPublish") { publishEditorLevel(); }
     else if (act === "edTest") {
       saveLocal();
       startPlayLevel({
         name: document.getElementById("edLevelName").value || "Тест",
         bg: state.edBg,
+        settings: Object.assign({}, state.edSettings),
         objs: JSON.parse(JSON.stringify(state.edObjects)),
         isCustom: true
       }, true);
     }
     else if (act === "edToolBuild") { setEdTool("build"); }
+    else if (act === "edToggleSwipe") {
+      state.edSwipeEnabled = !state.edSwipeEnabled;
+      updateSwipeButton();
+    }
+    else if (act === "edToolPan") { setEdTool("pan"); }
+    else if (act === "edToolFreeMove") { setEdTool("freemove"); }
     else if (act === "edToolEdit") { setEdTool("edit"); }
     else if (act === "edToolDel") { setEdTool("del"); }
-    else if (act === "edRotate") { if (state.edSelectedObj) state.edSelectedObj.rot = ((state.edSelectedObj.rot || 0) + 90) % 360; }
-    else if (act === "edMoveUp") { if (state.edSelectedObj) state.edSelectedObj.y += 0.25; }
-    else if (act === "edMoveDown") { if (state.edSelectedObj) state.edSelectedObj.y = Math.max(0, state.edSelectedObj.y - 0.25); }
-    else if (act === "edMoveLeft") { if (state.edSelectedObj) state.edSelectedObj.x = Math.max(0, state.edSelectedObj.x - 0.25); }
-    else if (act === "edMoveRight") { if (state.edSelectedObj) state.edSelectedObj.x += 0.25; }
-    else if (act === "edEditObj") { openTriggerModal(); }
+    else if (act === "edEditGroup") { openEditGroupModal(); }
+    else if (act === "edRotate") {
+      if (state.edSelectedObjs.length) {
+        state.edSelectedObjs.forEach(function(o) { o.rot = ((o.rot || 0) + 90) % 360; });
+        saveLocal();
+      }
+    }
+    else if (act === "edMoveUp") { shiftSelectedObjs(0, 0.25); }
+    else if (act === "edMoveDown") { shiftSelectedObjs(0, -0.25); }
+    else if (act === "edMoveLeft") { shiftSelectedObjs(-0.25, 0); }
+    else if (act === "edMoveRight") { shiftSelectedObjs(0.25, 0); }
+    else if (act === "edEditObj") { openEditObjectModal(); }
     else if (act === "closeTrigModal") { document.getElementById("trigModal").classList.add("hidden"); }
-    else if (act === "saveTrigModal") { saveTriggerModal(); }
+    else if (act === "saveTrigModal") { saveModalPayload(); }
     else if (act === "edCatBlocks") { state.edCat = "blocks"; state.edSelectedCatalog = ED_CATALOG.blocks[0]; renderEditorCatalog(); }
+    else if (act === "edCatPadsOrbs") { state.edCat = "padsOrbs"; state.edSelectedCatalog = ED_CATALOG.padsOrbs[0]; renderEditorCatalog(); }
+    else if (act === "edCatDeco") { state.edCat = "deco"; state.edSelectedCatalog = ED_CATALOG.deco[0]; renderEditorCatalog(); }
     else if (act === "edCatPortals") { state.edCat = "portals"; state.edSelectedCatalog = ED_CATALOG.portals[0]; renderEditorCatalog(); }
     else if (act === "edCatTriggers") { state.edCat = "triggers"; state.edSelectedCatalog = ED_CATALOG.triggers[0]; renderEditorCatalog(); }
     else if (act === "edBgCycle") { state.edBg = (state.edBg + 1) % BG_THEMES.length; }
@@ -904,16 +2146,26 @@ var state = {
 
   function setEdTool(t) {
     state.edTool = t;
-    document.getElementById("toolBuildBtn").className = t === "build" ? "btn btn-blue btn-sm" : "btn btn-dark btn-sm";
-    document.getElementById("toolEditBtn").className = t === "edit" ? "btn btn-blue btn-sm" : "btn btn-dark btn-sm";
-    document.getElementById("toolDelBtn").className = t === "del" ? "btn btn-red btn-sm" : "btn btn-dark btn-sm";
+    var map = {
+      build: "toolBuildBtn",
+      pan: "toolPanBtn",
+      freemove: "toolFreeMoveBtn",
+      edit: "toolEditBtn",
+      del: "toolDelBtn"
+    };
+    for (var k in map) {
+      var el = document.getElementById(map[k]);
+      if (el) el.className = k === t ? (k === "del" ? "btn btn-red btn-sm" : "btn btn-blue btn-sm") : "btn btn-dark btn-sm";
+    }
   }
 
   function updateTopUI() {
+    updateSoundButton();
     document.getElementById("topIconInfo").textContent = "★ Иконка #" + state.iconId;
     var btn = document.getElementById("topAccBtn");
-    if (state.user) {
-      btn.textContent = (state.user.isAdmin ? "👑 " : "👤 ") + state.user.name;
+    var u = normalizeUser(state.user);
+    if (u) {
+      btn.textContent = (u.isAdmin ? "👑 " : "👤 ") + u.name;
       btn.className = "btn btn-green btn-sm";
     } else {
       btn.textContent = "👤 Войти в аккаунт";
@@ -928,14 +2180,16 @@ var state = {
     var authView = document.getElementById("accAuthView");
     var profView = document.getElementById("accProfileView");
     document.getElementById("accMsg").textContent = "";
-    if (state.user) {
+    var u = normalizeUser(state.user);
+    if (u) {
+      state.user = u;
       authView.classList.add("hidden");
       profView.classList.remove("hidden");
-      document.getElementById("profName").textContent = (state.user.isAdmin ? "👑 " : "") + state.user.name;
+      document.getElementById("profName").textContent = (u.isAdmin ? "👑 " : "") + u.name;
       var stars = 0;
       for (var k in state.progress) stars += (state.progress[k].stars || 0);
-      document.getElementById("profStats").textContent = "Звёзд: " + stars + " ★ • Статус: " + (state.user.isAdmin ? "Админ / Модератор" : "Игрок");
-      if (state.user.isAdmin) {
+      document.getElementById("profStats").textContent = "Звёзд: " + stars + " ★ • Статус: " + (u.isAdmin ? "Главный Админ" : "Игрок");
+      if (u.isAdmin) {
         document.getElementById("pinBox").classList.add("hidden");
         document.getElementById("adminActiveText").classList.remove("hidden");
       } else {
@@ -943,6 +2197,7 @@ var state = {
         document.getElementById("adminActiveText").classList.add("hidden");
       }
     } else {
+      state.user = null;
       authView.classList.remove("hidden");
       profView.classList.add("hidden");
       document.getElementById("tabLogin").className = "tab" + (state.accTab === "login" ? " active" : "");
@@ -955,7 +2210,7 @@ var state = {
     var rawName = document.getElementById("accUserInp").value.trim();
     var pass = document.getElementById("accPassInp").value.trim();
     var msg = document.getElementById("accMsg");
-    if (!rawName || !pass) { msg.textContent = "Введи никнейм и пароль!"; return; }
+    if (!rawName || !pass) { msg.style.color = "#f87171"; msg.textContent = "Введи никнейм и пароль!"; return; }
     var key = encodeURIComponent(rawName).replace(/\./g, "%2E");
     msg.style.color = "#fde047";
     msg.textContent = "Синхронизация...";
@@ -964,19 +2219,30 @@ var state = {
       .then(function(existing) {
         if (state.accTab === "reg") {
           if (existing) { msg.style.color = "#f87171"; msg.textContent = "Этот никнейм уже занят!"; return null; }
-          var profile = { name: rawName, pass: pass, isAdmin: false, iconId: state.iconId, col1: state.col1, col2: state.col2, progress: state.progress };
+          var profile = {
+            name: rawName,
+            pass: pass,
+            isAdmin: false,
+            iconId: state.iconId,
+            col1: state.col1,
+            col2: state.col2,
+            progress: state.progress
+          };
           return fbRequest("accounts/" + key, "PUT", profile).then(function() {
             state.user = { name: rawName, isAdmin: false };
             saveLocal(); updateTopUI(); renderAccount();
           });
         } else {
           if (!existing || existing.pass !== pass) { msg.style.color = "#f87171"; msg.textContent = "Неверный никнейм или пароль!"; return null; }
-          state.user = { name: existing.name, isAdmin: !!existing.isAdmin };
+          var resolvedName = normalizeUser(existing, rawName);
+          if (!resolvedName) { msg.style.color = "#f87171"; msg.textContent = "Ошибка имени профиля!"; return null; }
+          state.user = resolvedName;
           if (existing.iconId) state.iconId = existing.iconId;
+          if (!resolvedName.isAdmin && state.iconId >= 83) state.iconId = 1;
           if (existing.col1) state.col1 = existing.col1;
           if (existing.col2) state.col2 = existing.col2;
-          if (existing.progress) state.progress = existing.progress;
-          saveLocal(); updateTopUI(); renderAccount();
+          state.progress = mergeProgress(state.progress, existing.progress);
+          saveLocal(); syncProgressCloud(); updateTopUI(); renderAccount();
         }
       })
       .catch(function() {
@@ -987,28 +2253,343 @@ var state = {
           localStorage.setItem("gd_local_accs", JSON.stringify(localAccs));
           state.user = { name: rawName, isAdmin: false };
         } else {
-          if (!localAccs[rawName] || localAccs[rawName].pass !== pass) {
+          var rec = localAccs[rawName];
+          if (!rec || rec.pass !== pass) {
             msg.style.color = "#f87171"; msg.textContent = "Аккаунт не найден (офлайн-режим)"; return;
           }
-          state.user = { name: rawName, isAdmin: !!localAccs[rawName].isAdmin };
+          state.user = normalizeUser({ name: rec.name || rawName, isAdmin: rec.isAdmin }, rawName);
+          if (!isSoleAdminUser(state.user) && state.iconId >= 83) state.iconId = 1;
         }
         saveLocal(); updateTopUI(); renderAccount();
       });
   }
 
   function checkAdminPin() {
-    if (document.getElementById("pinInp").value.trim() === "2026" && state.user) {
-      state.user.isAdmin = true;
+    var u = normalizeUser(state.user);
+    if (!u) { alert("Сначала войди в аккаунт!"); return; }
+    if (u.name !== SOLE_ADMIN_NICK) {
+      alert("Права админа разрешены только аккаунту «" + SOLE_ADMIN_NICK + "»!");
+      return;
+    }
+    if (u.isAdmin) {
+      alert("Права Админа уже активированы для этого аккаунта!");
+      renderAccount();
+      return;
+    }
+    var pinInput = document.getElementById("pinInp");
+    if (pinInput.value.trim() === "2026") {
+      u.isAdmin = true;
+      state.user = u;
+      pinInput.value = "";
       saveLocal();
-      var key = encodeURIComponent(state.user.name).replace(/\./g, "%2E");
+      var key = encodeURIComponent(u.name).replace(/\./g, "%2E");
       fbRequest("accounts/" + key + "/isAdmin", "PUT", true).catch(function(){});
-      renderAccount(); updateTopUI();
+      var localAccs = JSON.parse(localStorage.getItem("gd_local_accs") || "{}");
+      if (localAccs[u.name]) {
+        localAccs[u.name].isAdmin = true;
+        localStorage.setItem("gd_local_accs", JSON.stringify(localAccs));
+      }
+      renderAccount();
+      updateTopUI();
     } else {
       alert("Неверный PIN-код!");
     }
   }
 
-  // Базовая отрисовка самого кубика (84 иконки включая "До нас" #83 и "Догги" #84)
+  function normalizeTopList(list) {
+    return list
+      .filter(function(item) { return item && item.name; })
+      .map(function(item, idx) {
+        return {
+          id: item.id || ("top_" + (idx + 1) + "_" + Date.now()),
+          rank: Math.max(1, parseInt(item.rank, 10) || (idx + 1)),
+          name: String(item.name).trim(),
+          diff: getDiffInfo(item.diff).id,
+          stars: Math.max(1, Math.min(10, parseInt(item.stars, 10) || 10)),
+          author: String(item.author || SOLE_ADMIN_NICK).trim(),
+          linkedLevelId: String(item.linkedLevelId || ""),
+          bg: parseInt(item.bg, 10) || 3,
+          speed: parseFloat(item.speed) || 1.4,
+          len: parseInt(item.len, 10) || 180
+        };
+      })
+      .sort(function(a, b) { return a.rank - b.rank; })
+      .map(function(item, idx) {
+        item.rank = idx + 1;
+        return item;
+      });
+  }
+
+  function syncHardestTopCloud() {
+    state.hardestTop = normalizeTopList(state.hardestTop);
+    saveLocal();
+    var objMap = {};
+    state.hardestTop.forEach(function(item) { objMap[item.id] = item; });
+    fbRequest("demon_list", "PUT", objMap).catch(function(){});
+  }
+
+  function fetchOnlineLevelsSilent(cb) {
+    fbRequest("online_levels", "GET")
+      .then(function(data) {
+        state.onlineLevels = data ? Object.values(data).sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }) : [];
+        if (cb) cb();
+      })
+      .catch(function() {
+        state.onlineLevels = JSON.parse(localStorage.getItem("gd_local_online") || "[]");
+        if (cb) cb();
+      });
+  }
+
+  function loadHardestTop() {
+    var box = document.getElementById("hardestTopContainer");
+    if (box) box.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px;">Загрузка таблицы...</div>';
+    fetchOnlineLevelsSilent(function() {});
+    fbRequest("demon_list", "GET")
+      .then(function(data) {
+        if (data && typeof data === "object") {
+          var arr = Object.values(data);
+          if (arr.length) state.hardestTop = normalizeTopList(arr);
+        }
+        renderHardestTop();
+      })
+      .catch(function() {
+        renderHardestTop();
+      });
+  }
+
+  function openTopModal(editIdx) {
+    var u = normalizeUser(state.user);
+    if (!isSoleAdminUser(u) || !u.isAdmin) {
+      alert("Изменять таблицу сложнейших уровней может только админ (" + SOLE_ADMIN_NICK + ")!");
+      return;
+    }
+    state.editingTopIdx = typeof editIdx === "number" ? editIdx : null;
+    var existing = state.editingTopIdx !== null ? state.hardestTop[state.editingTopIdx] : null;
+
+    document.getElementById("topModalTitle").textContent = existing ? "✎ РЕДАКТИРОВАТЬ В ТОПЕ" : "🏆 ДОБАВИТЬ В ТОП";
+
+    var linkSel = document.getElementById("topLinkedLevelSelect");
+    linkSel.innerHTML = '<option value="">— Без привязки (стабильный уровень по названию) —</option>';
+    state.onlineLevels.forEach(function(lvl) {
+      var opt = document.createElement("option");
+      opt.value = lvl.id;
+      opt.textContent = lvl.name + " (автор: " + (lvl.author || "Гость") + ")";
+      linkSel.appendChild(opt);
+    });
+
+    linkSel.onchange = function() {
+      var found = state.onlineLevels.find(function(l) { return l.id === linkSel.value; });
+      if (found) {
+        document.getElementById("topNameInp").value = found.name;
+        document.getElementById("topAuthorInp").value = found.author || SOLE_ADMIN_NICK;
+      }
+    };
+
+    linkSel.value = existing && existing.linkedLevelId ? existing.linkedLevelId : "";
+    document.getElementById("topNameInp").value = existing ? existing.name : "";
+    document.getElementById("topRankInp").value = existing ? String(existing.rank) : String(state.hardestTop.length + 1);
+
+    var diffSel = document.getElementById("topDiffSelect");
+    diffSel.value = existing ? getDiffInfo(existing.diff).id : "Extreme Demon";
+    drawDiffFace(document.getElementById("topDiffFacePreview"), diffSel.value);
+
+    var starsSel = document.getElementById("topStarsSelect");
+    starsSel.value = existing ? String(existing.stars || 10) : "10";
+
+    document.getElementById("topAuthorInp").value = existing ? (existing.author || u.name) : u.name;
+    document.getElementById("topEditModal").classList.remove("hidden");
+  }
+
+  function saveTopModal() {
+    var u = normalizeUser(state.user);
+    if (!isSoleAdminUser(u) || !u.isAdmin) {
+      alert("Изменять таблицу сложнейших уровней может только админ (" + SOLE_ADMIN_NICK + ")!");
+      return;
+    }
+    var name = (document.getElementById("topNameInp").value || "").trim();
+    if (!name) { alert("Укажи название уровня!"); return; }
+    var linkedId = document.getElementById("topLinkedLevelSelect").value || "";
+    var linkedLvl = linkedId ? state.onlineLevels.find(function(l) { return l.id === linkedId; }) : null;
+    var targetRank = Math.max(1, parseInt(document.getElementById("topRankInp").value, 10) || (state.hardestTop.length + 1));
+    var diff = document.getElementById("topDiffSelect").value || "Demon";
+    var stars = Math.max(1, Math.min(10, parseInt(document.getElementById("topStarsSelect").value, 10) || 10));
+    var author = (document.getElementById("topAuthorInp").value || u.name).trim();
+
+    if (state.editingTopIdx !== null && state.hardestTop[state.editingTopIdx]) {
+      var item = state.hardestTop[state.editingTopIdx];
+      var prevRank = item.rank;
+      item.name = name;
+      item.diff = diff;
+      item.stars = stars;
+      item.author = author;
+      item.linkedLevelId = linkedId;
+      if (linkedLvl) item.bg = linkedLvl.bg || 0;
+      item.rank = targetRank < prevRank ? targetRank - 0.5 : targetRank + 0.5;
+    } else {
+      state.hardestTop.push({
+        id: "top_" + Date.now(),
+        rank: targetRank - 0.5,
+        name: name,
+        diff: diff,
+        stars: stars,
+        author: author,
+        linkedLevelId: linkedId,
+        bg: linkedLvl ? (linkedLvl.bg || 0) : 3,
+        speed: 1.45,
+        len: 185
+      });
+    }
+
+    document.getElementById("topEditModal").classList.add("hidden");
+    syncHardestTopCloud();
+    renderHardestTop();
+  }
+
+  function deleteHardestTopEntry(idx) {
+    var u = normalizeUser(state.user);
+    if (!isSoleAdminUser(u) || !u.isAdmin) {
+      alert("Изменять таблицу сложнейших уровней может только админ (" + SOLE_ADMIN_NICK + ")!");
+      return;
+    }
+    var item = state.hardestTop[idx];
+    if (!item) return;
+    if (!confirm("Удалить «" + item.name + "» из таблицы сложнейших уровней?")) return;
+    state.hardestTop.splice(idx, 1);
+    syncHardestTopCloud();
+    renderHardestTop();
+  }
+
+  function playTopEntry(item) {
+    if (item.linkedLevelId) {
+      var linked = state.onlineLevels.find(function(l) { return l.id === item.linkedLevelId; });
+      if (linked) {
+        startPlayLevel({
+          id: linked.id,
+          name: linked.name,
+          bg: linked.bg || 0,
+          settings: linked.settings,
+          objs: linked.objs || [],
+          isCustom: true
+        }, false);
+        return;
+      }
+      fbRequest("online_levels/" + encodeURIComponent(item.linkedLevelId), "GET")
+        .then(function(cloudLvl) {
+          if (cloudLvl && Array.isArray(cloudLvl.objs)) {
+            startPlayLevel({
+              id: cloudLvl.id || item.linkedLevelId,
+              name: cloudLvl.name || item.name,
+              bg: cloudLvl.bg || 0,
+              settings: cloudLvl.settings,
+              objs: cloudLvl.objs,
+              isCustom: true
+            }, false);
+          } else {
+            startPlayLevel({
+              id: "seeded_" + encodeURIComponent(item.name),
+              name: item.name,
+              bg: item.bg || 3,
+              stars: item.stars,
+              objs: buildOfficialObjects({ id: "seeded_" + item.name, len: item.len || 180 }),
+              settings: { startMode: "cube", startSpeed: item.speed || 1.4, musicTrack: "hyper" }
+            }, false);
+          }
+        })
+        .catch(function() {
+          startPlayLevel({
+            id: "seeded_" + encodeURIComponent(item.name),
+            name: item.name,
+            bg: item.bg || 3,
+            stars: item.stars,
+            objs: buildOfficialObjects({ id: "seeded_" + item.name, len: item.len || 180 }),
+            settings: { startMode: "cube", startSpeed: item.speed || 1.4, musicTrack: "hyper" }
+          }, false);
+        });
+      return;
+    }
+
+    startPlayLevel({
+      id: "seeded_" + encodeURIComponent(item.name),
+      name: item.name,
+      bg: item.bg || 3,
+      stars: item.stars,
+      objs: buildOfficialObjects({ id: "seeded_" + item.name, len: item.len || 180 }),
+      settings: { startMode: "cube", startSpeed: item.speed || 1.4, musicTrack: "hyper" }
+    }, false);
+  }
+
+  function renderHardestTop() {
+    var u = normalizeUser(state.user);
+    var isAdmin = !!(isSoleAdminUser(u) && u.isAdmin);
+    var addBtn = document.getElementById("addTopEntryBtn");
+    var hint = document.getElementById("topAdminHint");
+    var box = document.getElementById("hardestTopContainer");
+
+    if (addBtn) {
+      if (isAdmin) addBtn.classList.remove("hidden");
+      else addBtn.classList.add("hidden");
+    }
+    if (hint) {
+      hint.textContent = isAdmin
+        ? "Режим админа (" + SOLE_ADMIN_NICK + "): можно добавлять, менять места/данные, привязывать онлайн-уровни и удалять записи."
+        : "Таблица сложнейших уровней. Изменять список может только админ (" + SOLE_ADMIN_NICK + ").";
+      hint.style.color = isAdmin ? "#86efac" : "#94a3b8";
+    }
+
+    state.hardestTop = normalizeTopList(state.hardestTop);
+    if (!box) return;
+    if (!state.hardestTop.length) {
+      box.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:24px;font-weight:700;">Таблица сложнейших уровней пока пуста.</div>';
+      return;
+    }
+
+    var table = document.createElement("table");
+    table.className = "top-table";
+    table.innerHTML =
+      '<thead><tr>' +
+        '<th>#</th>' +
+        '<th>Уровень</th>' +
+        '<th>Сложность</th>' +
+        '<th>Звёзды</th>' +
+        '<th>Автор</th>' +
+        '<th style="text-align:right;">Действия</th>' +
+      '</tr></thead>' +
+      '<tbody></tbody>';
+
+    var tbody = table.querySelector("tbody");
+    state.hardestTop.forEach(function(item, idx) {
+      var tr = document.createElement("tr");
+      var adminCols = isAdmin
+        ? '<button type="button" class="btn btn-purple btn-sm edit-top-btn">✎</button>' +
+          '<button type="button" class="btn btn-red btn-sm del-top-btn">🗑</button>'
+        : '';
+      var linkTag = item.linkedLevelId ? ' <span style="color:#38ef7d;font-size:10px;">[LIVE]</span>' : '';
+      tr.innerHTML =
+        '<td><span class="rank-badge">#' + item.rank + '</span></td>' +
+        '<td style="font-size:14px;font-weight:900;color:#fff;">' + item.name + linkTag + '</td>' +
+        '<td><span class="diff-face-wrap"><canvas class="row-diff-face" width="24" height="24"></canvas>' + makeDiffBadgeHtml(item.diff) + '</span></td>' +
+        '<td style="color:#fde047;font-weight:900;">' + item.stars + ' ★</td>' +
+        '<td style="color:#94a3b8;">' + item.author + '</td>' +
+        '<td style="text-align:right;white-space:nowrap;">' +
+          '<div style="display:inline-flex;gap:5px;">' +
+            adminCols +
+            '<button type="button" class="btn btn-green btn-sm play-top-btn">▶ Играть</button>' +
+          '</div>' +
+        '</td>';
+
+      drawDiffFace(tr.querySelector(".row-diff-face"), item.diff);
+      tr.querySelector(".play-top-btn").onclick = function() { playTopEntry(item); };
+      if (isAdmin) {
+        tr.querySelector(".edit-top-btn").onclick = function() { openTopModal(idx); };
+        tr.querySelector(".del-top-btn").onclick = function() { deleteHardestTopEntry(idx); };
+      }
+      tbody.appendChild(tr);
+    });
+
+    box.innerHTML = "";
+    box.appendChild(table);
+  }
+
   function drawCubeAvatar(ctx, id, x, y, size, c1, c2) {
     ctx.save();
     ctx.translate(x + size / 2, y + size / 2);
@@ -1072,7 +2653,6 @@ var state = {
     ctx.restore();
   }
 
-  // Уникальная отрисовка всех 7 режимов (Куб, Корабль, Шар, НЛО, Волна, Робот, Паук)
   function drawPlayerVehicle(ctx, gMode, iconId, size, c1, c2, timeSec) {
     var hs = size / 2;
     ctx.save();
@@ -1082,9 +2662,7 @@ var state = {
     if (gMode === "cube") {
       drawCubeAvatar(ctx, iconId, -hs, -hs, size, c1, c2);
     } else if (gMode === "ship") {
-      // Мини-иконка пилота сверху
       drawCubeAvatar(ctx, iconId, -size * 0.24, -size * 0.42, size * 0.48, c1, c2);
-      // Корпус корабля снизу
       ctx.fillStyle = c1;
       ctx.beginPath();
       ctx.moveTo(-hs * 0.95, 0);
@@ -1094,12 +2672,10 @@ var state = {
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // Сопло и крыло
       ctx.fillStyle = c2;
       ctx.fillRect(-hs * 1.05, hs * 0.1, size * 0.16, size * 0.22);
       ctx.strokeRect(-hs * 1.05, hs * 0.1, size * 0.16, size * 0.22);
     } else if (gMode === "ball") {
-      // Зубчатый шар
       ctx.fillStyle = c1;
       ctx.beginPath();
       var spikes = 10;
@@ -1118,14 +2694,12 @@ var state = {
       ctx.fill();
       ctx.stroke();
     } else if (gMode === "ufo") {
-      // Стеклянный купол и мини-иконка внутри
       ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
       ctx.beginPath();
       ctx.arc(0, -hs * 0.05, hs * 0.55, Math.PI, 0);
       ctx.fill();
       ctx.stroke();
       drawCubeAvatar(ctx, iconId, -size * 0.2, -size * 0.34, size * 0.4, c1, c2);
-      // Тарелка НЛО
       ctx.fillStyle = c1;
       ctx.beginPath();
       ctx.ellipse(0, hs * 0.15, hs * 0.95, hs * 0.32, 0, 0, Math.PI * 2);
@@ -1134,7 +2708,6 @@ var state = {
       ctx.fillStyle = c2;
       ctx.fillRect(-hs * 0.5, hs * 0.08, size * 0.5, size * 0.1);
     } else if (gMode === "wave") {
-      // Острая стрела Волны
       ctx.fillStyle = c1;
       ctx.beginPath();
       ctx.moveTo(hs * 0.95, 0);
@@ -1152,9 +2725,7 @@ var state = {
       ctx.closePath();
       ctx.fill();
     } else if (gMode === "robot") {
-      // Голова робота (твой выбранный куб сверху)
       drawCubeAvatar(ctx, iconId, -hs * 0.72, -hs * 0.88, size * 0.72, c1, c2);
-      // Механические ноги снизу
       var stepOff = Math.sin(timeSec * 18) * 3;
       ctx.fillStyle = c2;
       ctx.fillRect(-hs * 0.5, hs * 0.25 + stepOff, size * 0.22, size * 0.32);
@@ -1163,9 +2734,7 @@ var state = {
       ctx.fillRect(hs * 0.08, hs * 0.25 - stepOff, size * 0.22, size * 0.32);
       ctx.strokeRect(hs * 0.08, hs * 0.25 - stepOff, size * 0.22, size * 0.32);
     } else if (gMode === "spider") {
-      // Тело паука с твоей иконкой в центре
       drawCubeAvatar(ctx, iconId, -hs * 0.62, -hs * 0.65, size * 0.62, c1, c2);
-      // 4 паучьи лапки
       var legWig = Math.sin(timeSec * 22) * 3;
       ctx.strokeStyle = c2;
       ctx.lineWidth = Math.max(2.5, size * 0.07);
@@ -1180,7 +2749,8 @@ var state = {
   }
 
   function renderGarage() {
-    var isAdmin = !!(state.user && state.user.isAdmin);
+    var u = normalizeUser(state.user);
+    var isAdmin = !!(isSoleAdminUser(u) && u.isAdmin);
     document.getElementById("garagePreviewText").textContent =
       state.iconId === 83 ? "#83 «До нас»" : state.iconId === 84 ? "#84 «Догги»" : "Иконка #" + state.iconId;
 
@@ -1225,7 +2795,7 @@ var state = {
         lbl.textContent = idx === 83 ? "До нас" : idx === 84 ? "Догги" : "#" + idx;
         cell.appendChild(lbl);
         cell.onclick = function() {
-          if (locked) { alert("Иконки «До нас» и «Догги» доступны только Админу (PIN: 2026 в Аккаунте)!"); return; }
+          if (locked) { alert("Иконки «До нас» и «Догги» доступны только админу " + SOLE_ADMIN_NICK + " (PIN: 2026 в Аккаунте)!"); return; }
           state.iconId = idx;
           saveLocal();
           updateTopUI();
@@ -1236,30 +2806,45 @@ var state = {
     }
   }
 
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
   function buildOfficialObjects(lvl) {
     var objs = [];
-    var seed = lvl.id.charCodeAt(3);
-    for (var x = 14; x < lvl.len - 8; x += 6) {
-      var r = (x * seed) % 10;
-      if (r < 3) {
-        objs.push({ type: "spike", x: x, y: 0 });
-        if (seed > 50 && x % 12 === 0) objs.push({ type: "spike", x: x + 1, y: 0 });
-      } else if (r < 6) {
-        objs.push({ type: "block", x: x, y: 0 });
-        objs.push({ type: "block", x: x + 1, y: 0 });
-        if (r === 5) objs.push({ type: "spike", x: x + 1, y: 1 });
+    var rawKey = String(lvl.id || lvl.name || "lvl1");
+    var seed = (hashSeed(rawKey) % 80) + 20;
+    var totalLen = lvl.len || 120;
+    for (var x = 14; x < totalLen - 8; x += 6) {
+      var r = (x * seed) % 11;
+      if (r < 2) {
+        objs.push({ type: "spike", x: x, y: 0, groups: [1] });
+        if (seed > 50 && x % 12 === 0) objs.push({ type: "spike_small", x: x + 1, y: 0, groups: [1] });
+      } else if (r < 4) {
+        objs.push({ type: "block", x: x, y: 0, tex: "bricks", groups: [1] });
+        objs.push({ type: "block", x: x + 1, y: 0, tex: "bricks", groups: [1] });
+        if (r === 3) objs.push({ type: "spike_tall", x: x + 1, y: 1, groups: [1] });
+      } else if (r === 4) {
+        objs.push({ type: "saw", x: x, y: 0.6, groups: [1] });
+      } else if (r === 5) {
+        objs.push({ type: "pad", x: x, y: 0, groups: [1] });
       } else if (r === 6) {
-        objs.push({ type: "pad", x: x, y: 0 });
-      } else if (r === 7) {
-        objs.push({ type: "block", x: x, y: 0 });
-        objs.push({ type: "orb", x: x + 2, y: 2 });
+        objs.push({ type: "block", x: x, y: 0, tex: "stripes", groups: [1] });
+        objs.push({ type: "orb_yellow", x: x + 2, y: 2, groups: [1] });
+      } else {
+        objs.push({ type: "deco_neon_ring", x: x, y: 1.5, layer: "back", groups: [1] });
       }
-      if (x === 32) objs.push({ type: "portal_ship", x: x, y: 2 });
-      if (x === 56) objs.push({ type: "portal_ball", x: x, y: 2 });
-      if (x === 74) objs.push({ type: "portal_wave", x: x, y: 2 });
-      if (x === 92) objs.push({ type: "portal_robot", x: x, y: 2 });
-      if (x === 110) objs.push({ type: "portal_spider", x: x, y: 2 });
-      if (x === 128) objs.push({ type: "portal_cube", x: x, y: 2 });
+      if (x === 32) objs.push({ type: "portal_ship", x: x, y: 2, groups: [1] });
+      if (x === 56) objs.push({ type: "portal_ball", x: x, y: 2, groups: [1] });
+      if (x === 74) objs.push({ type: "portal_wave", x: x, y: 2, groups: [1] });
+      if (x === 92) objs.push({ type: "portal_robot", x: x, y: 2, groups: [1] });
+      if (x === 110) objs.push({ type: "portal_spider", x: x, y: 2, groups: [1] });
+      if (x === 128) objs.push({ type: "portal_cube", x: x, y: 2, groups: [1] });
     }
     return objs;
   }
@@ -1274,7 +2859,7 @@ var state = {
       card.innerHTML =
         '<div>' +
           '<div style="font-size:16px;font-weight:900;color:#fff;">' + lvl.name + '</div>' +
-          '<div style="font-size:12px;color:#38bdf8;font-weight:800;">' + lvl.diff + ' • Прогресс: ' + p + '%</div>' +
+          '<div style="font-size:12px;color:#38bdf8;font-weight:800;">' + lvl.stars + '★ • Прогресс: ' + p + '%</div>' +
           '<div class="prog-bar"><div class="prog-fill" style="width:' + p + '%"></div></div>' +
         '</div>' +
         '<button type="button" class="btn btn-green">▶ Играть</button>';
@@ -1285,7 +2870,7 @@ var state = {
           bg: lvl.bg,
           stars: lvl.stars,
           objs: buildOfficialObjects(lvl),
-          baseSpeed: lvl.speed
+          settings: { startMode: "cube", startSpeed: lvl.speed, musicTrack: "pulse" }
         }, false);
       };
       list.appendChild(card);
@@ -1295,11 +2880,14 @@ var state = {
   function publishEditorLevel() {
     var name = (document.getElementById("edLevelName").value || "Мой уровень").trim();
     if (state.edObjects.length === 0) { alert("Сначала поставь хотя бы один объект!"); return; }
+    var u = normalizeUser(state.user);
     var lvlData = {
       id: "lvl_" + Date.now(),
       name: name,
-      author: state.user ? state.user.name : "Гость",
+      diff: "Unrated",
+      author: u ? u.name : "Гость",
       bg: state.edBg,
+      settings: Object.assign({}, state.edSettings),
       objs: state.edObjects,
       plays: 0,
       ratedStars: 0,
@@ -1331,50 +2919,100 @@ var state = {
       });
   }
 
+  function openRateModal(lvl) {
+    var u = normalizeUser(state.user);
+    if (!isSoleAdminUser(u) || !u.isAdmin) {
+      alert("Оценивать онлайн-уровни может только админ (" + SOLE_ADMIN_NICK + ")!");
+      return;
+    }
+    state.ratingLevelId = lvl.id;
+    document.getElementById("rateTargetName").textContent = "Уровень: " + lvl.name;
+    var diffSel = document.getElementById("rateDiffSelect");
+    diffSel.value = (lvl.diff && lvl.diff !== "Unrated") ? getDiffInfo(lvl.diff).id : "Normal";
+    drawDiffFace(document.getElementById("rateDiffFacePreview"), diffSel.value);
+    document.getElementById("rateStarsSelect").value = String(lvl.ratedStars || 5);
+    document.getElementById("rateModal").classList.remove("hidden");
+  }
+
+  function saveRateModal() {
+    var u = normalizeUser(state.user);
+    if (!isSoleAdminUser(u) || !u.isAdmin) return;
+    var lvl = state.onlineLevels.find(function(l) { return l.id === state.ratingLevelId; });
+    if (!lvl) { document.getElementById("rateModal").classList.add("hidden"); return; }
+
+    var chosenDiff = document.getElementById("rateDiffSelect").value;
+    var chosenStars = Math.max(1, Math.min(10, parseInt(document.getElementById("rateStarsSelect").value, 10) || 5));
+
+    lvl.diff = chosenDiff;
+    lvl.ratedStars = chosenStars;
+    fbRequest("online_levels/" + lvl.id + "/diff", "PUT", chosenDiff).catch(function(){});
+    fbRequest("online_levels/" + lvl.id + "/ratedStars", "PUT", chosenStars).catch(function(){});
+
+    var localLvls = JSON.parse(localStorage.getItem("gd_local_online") || "[]");
+    var locMatch = localLvls.find(function(l) { return l.id === lvl.id; });
+    if (locMatch) { locMatch.diff = chosenDiff; locMatch.ratedStars = chosenStars; localStorage.setItem("gd_local_online", JSON.stringify(localLvls)); }
+
+    document.getElementById("rateModal").classList.add("hidden");
+    renderOnlineList();
+  }
+
   function renderOnlineList() {
     var list = document.getElementById("onlineList");
     var q = (document.getElementById("onlineSearch").value || "").toLowerCase();
+    var diffSel = document.getElementById("onlineDiffFilter");
+    var diffVal = diffSel ? diffSel.value : "all";
     var filtered = state.onlineLevels.filter(function(l) {
-      return (l.name || "").toLowerCase().indexOf(q) !== -1 || (l.author || "").toLowerCase().indexOf(q) !== -1;
+      var matchDiff = (diffVal === "all") || ((l.diff || "Unrated") === diffVal);
+      var matchQuery = (l.name || "").toLowerCase().indexOf(q) !== -1 ||
+                       (l.author || "").toLowerCase().indexOf(q) !== -1 ||
+                       (l.diff || "").toLowerCase().indexOf(q) !== -1;
+      return matchDiff && matchQuery;
     });
     list.innerHTML = "";
     if (filtered.length === 0) {
       list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:24px;font-weight:700;">Уровней пока нет. Создай свой в редакторе и нажми «🌐 Выложить»!</div>';
       return;
     }
-    var isAdmin = !!(state.user && state.user.isAdmin);
+    var u = normalizeUser(state.user);
+    var isAdmin = !!(isSoleAdminUser(u) && u.isAdmin);
     filtered.forEach(function(lvl) {
+      var hasDiff = lvl.diff && lvl.diff !== "Unrated";
+      var diffHtml = hasDiff ? '<span class="diff-face-wrap"><canvas class="online-diff-face" width="24" height="24"></canvas>' + makeDiffBadgeHtml(lvl.diff) + '</span>' : "";
+      var starsLabel = lvl.ratedStars ? ' <span style="color:#fde047;">(' + lvl.ratedStars + '★)</span>' : "";
       var card = document.createElement("div");
       card.className = "level-card";
       card.innerHTML =
         '<div>' +
-          '<div style="font-size:15px;font-weight:900;">' + lvl.name + (lvl.ratedStars ? ' <span style="color:#fde047;">(' + lvl.ratedStars + '★)</span>' : '') + '</div>' +
-          '<div style="font-size:12px;color:#94a3b8;font-weight:700;">Автор: ' + lvl.author + ' • Игр: ' + (lvl.plays || 0) + '</div>' +
+          '<div style="font-size:15px;font-weight:900;">' + lvl.name + diffHtml + starsLabel + '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;font-weight:700;">Автор: ' + (lvl.author || "Гость") + ' • Игр: ' + (lvl.plays || 0) + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:6px;">' +
           (isAdmin ? '<button type="button" class="btn btn-purple btn-sm rate-btn">★ Оценить</button>' : '') +
+          (isAdmin ? '<button type="button" class="btn btn-red btn-sm del-btn">🗑</button>' : '') +
           '<button type="button" class="btn btn-green btn-sm play-btn">▶ Играть</button>' +
         '</div>';
+      if (hasDiff) {
+        drawDiffFace(card.querySelector(".online-diff-face"), lvl.diff);
+      }
       card.querySelector(".play-btn").onclick = function() {
         lvl.plays = (lvl.plays || 0) + 1;
         fbRequest("online_levels/" + lvl.id + "/plays", "PUT", lvl.plays).catch(function(){});
-        startPlayLevel({ id: lvl.id, name: lvl.name, bg: lvl.bg || 0, objs: lvl.objs || [], isCustom: true }, false);
+        startPlayLevel({ id: lvl.id, name: lvl.name, bg: lvl.bg || 0, settings: lvl.settings, objs: lvl.objs || [], isCustom: true }, false);
       };
       if (isAdmin) {
-        card.querySelector(".rate-btn").onclick = function() {
-          var s = prompt("Поставь оценку уровня (от 1 до 10 звёзд):", lvl.ratedStars || "5");
-          var num = Math.max(1, Math.min(10, parseInt(s, 10) || 0));
-          if (num) {
-            lvl.ratedStars = num;
-            fbRequest("online_levels/" + lvl.id + "/ratedStars", "PUT", num).catch(function(){});
-            renderOnlineList();
-          }
+        card.querySelector(".rate-btn").onclick = function() { openRateModal(lvl); };
+        card.querySelector(".del-btn").onclick = function() {
+          if (!confirm("Удалить онлайн-уровень «" + lvl.name + "»?")) return;
+          fbRequest("online_levels/" + lvl.id, "DELETE").catch(function(){});
+          state.onlineLevels = state.onlineLevels.filter(function(item) { return item.id !== lvl.id; });
+          renderOnlineList();
         };
       }
       list.appendChild(card);
     });
   }
   document.getElementById("onlineSearch").addEventListener("input", renderOnlineList);
+  document.getElementById("onlineDiffFilter").addEventListener("change", renderOnlineList);
 
   function renderEditorCatalog() {
     var row = document.getElementById("edItemsRow");
@@ -1382,51 +3020,160 @@ var state = {
     (ED_CATALOG[state.edCat] || []).forEach(function(item) {
       var el = document.createElement("div");
       el.className = "ed-item" + (state.edSelectedCatalog && state.edSelectedCatalog.type === item.type ? " active" : "");
-      el.innerHTML = '<div style="width:16px;height:16px;border-radius:4px;background:' + item.color + ';margin-bottom:3px;"></div><div>' + item.label + '</div>';
-      el.onclick = function() { state.edSelectedCatalog = item; setEdTool("build"); renderEditorCatalog(); };
+      var cv = document.createElement("canvas");
+      cv.width = 28;
+      cv.height = 28;
+      drawCatalogIcon(cv, item);
+      el.appendChild(cv);
+      var lbl = document.createElement("div");
+      lbl.textContent = item.label;
+      el.appendChild(lbl);
+      el.onclick = function() {
+        state.edSelectedCatalog = item;
+        if (state.edTool === "pan" || state.edTool === "freemove") setEdTool("build");
+        renderEditorCatalog();
+      };
       row.appendChild(el);
     });
   }
 
-  function openTriggerModal() {
-    var obj = state.edSelectedObj;
+  var modalContextMode = null;
+
+  function openEditGroupModal() {
+    var obj = getPrimarySelectedObj();
     if (!obj) { alert("Сначала выбери объект инструментом «👆 Выбрать»!"); return; }
-    var box = document.getElementById("trigFields");
-    box.innerHTML =
-      '<label style="font-size:12px;font-weight:800;">Group ID (группа объекта):</label>' +
-      '<input class="inp" id="tfGroup" type="number" value="' + (obj.gid || 1) + '">' +
-      '<label style="font-size:12px;font-weight:800;">Target Group (для триггеров):</label>' +
-      '<input class="inp" id="tfTarget" type="number" value="' + (obj.target || 1) + '">' +
-      '<label style="font-size:12px;font-weight:800;">Move X / Move Y (в блоках):</label>' +
-      '<div style="display:flex;gap:8px;">' +
-        '<input class="inp" id="tfMx" type="number" value="' + (obj.mx || 0) + '" placeholder="Move X">' +
-        '<input class="inp" id="tfMy" type="number" value="' + (obj.my || 2) + '" placeholder="Move Y">' +
-      '</div>' +
-      '<label style="font-size:12px;font-weight:800;">Opacity / Alpha (0.0 – 1.0) или Цвет (#hex):</label>' +
-      '<div style="display:flex;gap:8px;">' +
-        '<input class="inp" id="tfAlpha" type="number" step="0.1" value="' + (obj.alpha !== undefined ? obj.alpha : 0.5) + '">' +
-        '<input class="inp" id="tfColor" value="' + (obj.tColor || "#ff007f") + '">' +
-      '</div>';
+    modalContextMode = "group";
+    document.getElementById("modalTitle").textContent = "EDIT GROUP";
+    var gs = getObjGroups(obj);
+    document.getElementById("trigFields").innerHTML =
+      '<label style="font-size:12px;font-weight:800;">Группы объекта (через запятую, напр. 1, 2):</label>' +
+      '<input class="inp" id="tfGroupsList" value="' + gs.join(", ") + '">';
     document.getElementById("trigModal").classList.remove("hidden");
   }
 
-  function saveTriggerModal() {
-    var obj = state.edSelectedObj;
-    if (obj) {
-      obj.gid = parseInt(document.getElementById("tfGroup").value, 10) || 1;
-      obj.target = parseInt(document.getElementById("tfTarget").value, 10) || 1;
-      obj.mx = parseFloat(document.getElementById("tfMx").value) || 0;
-      obj.my = parseFloat(document.getElementById("tfMy").value) || 0;
-      obj.alpha = parseFloat(document.getElementById("tfAlpha").value);
-      obj.tColor = document.getElementById("tfColor").value || "#ff007f";
-      saveLocal();
+  function openEditObjectModal() {
+    var obj = getPrimarySelectedObj();
+    if (!obj) { alert("Сначала выбери объект инструментом «👆 Выбрать»!"); return; }
+    modalContextMode = "object";
+    var box = document.getElementById("trigFields");
+
+    if (obj.type === "trig_move") {
+      document.getElementById("modalTitle").textContent = "MOVE TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Target Group:</label>' +
+        '<input class="inp" id="tfTarget" type="number" value="' + (obj.target || 1) + '">' +
+        '<label style="font-size:12px;font-weight:800;">Move X (в блоках):</label>' +
+        '<input class="inp" id="tfMx" type="number" step="0.5" value="' + (obj.mx || 0) + '">' +
+        '<label style="font-size:12px;font-weight:800;">Move Y (в блоках):</label>' +
+        '<input class="inp" id="tfMy" type="number" step="0.5" value="' + (obj.my !== undefined ? obj.my : 2) + '">' +
+        '<label style="font-size:12px;font-weight:800;">Время движения (сек):</label>' +
+        '<input class="inp" id="tfDur" type="number" step="0.1" min="0.05" value="' + (obj.dur || 0.5) + '">';
+    } else if (obj.type === "trig_alpha") {
+      document.getElementById("modalTitle").textContent = "ALPHA TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Target Group:</label>' +
+        '<input class="inp" id="tfTarget" type="number" value="' + (obj.target || 1) + '">' +
+        '<label style="font-size:12px;font-weight:800;">Прозрачность (0.0 – 1.0):</label>' +
+        '<input class="inp" id="tfAlpha" type="number" step="0.1" min="0" max="1" value="' + (obj.alpha !== undefined ? obj.alpha : 0.4) + '">';
+    } else if (obj.type === "trig_toggle") {
+      document.getElementById("modalTitle").textContent = "TOGGLE TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Target Group (вкл/выкл):</label>' +
+        '<input class="inp" id="tfTarget" type="number" value="' + (obj.target || 1) + '">';
+    } else if (obj.type === "trig_bg" || obj.type === "trig_grd") {
+      document.getElementById("modalTitle").textContent = obj.type === "trig_bg" ? "COLOR BG TRIGGER" : "COLOR GRD TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Цвет (#HEX):</label>' +
+        '<input class="inp" id="tfColor" value="' + (obj.tColor || "#3b0764") + '">';
+    } else if (obj.type === "trig_shake") {
+      document.getElementById("modalTitle").textContent = "SHAKE TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Сила тряски (px):</label>' +
+        '<input class="inp" id="tfShakePow" type="number" step="1" value="' + (obj.shakePow || 10) + '">' +
+        '<label style="font-size:12px;font-weight:800;">Длительность (сек):</label>' +
+        '<input class="inp" id="tfDur" type="number" step="0.1" value="' + (obj.dur || 0.4) + '">';
+    } else if (obj.type === "trig_speed") {
+      document.getElementById("modalTitle").textContent = "SPEED TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Скорость (до 25x):</label>' +
+        '<input class="inp" id="tfSpeedVal" type="number" step="0.1" min="0.2" max="25" value="' + (obj.speedVal || 2) + '">';
+    } else if (obj.type === "trig_spawn") {
+      document.getElementById("modalTitle").textContent = "SPAWN TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Target Group (триггер/объект):</label>' +
+        '<input class="inp" id="tfTarget" type="number" value="' + (obj.target || 1) + '">';
+    } else if (obj.type === "trig_pulse") {
+      document.getElementById("modalTitle").textContent = "PULSE TRIGGER";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Яркость вспышки (0.1 – 1.0):</label>' +
+        '<input class="inp" id="tfAlpha" type="number" step="0.1" min="0.1" max="1" value="' + (obj.alpha !== undefined ? obj.alpha : 0.45) + '">';
+    } else {
+      document.getElementById("modalTitle").textContent = "EDIT OBJECT";
+      var gs = getObjGroups(obj);
+      var layerRow = obj.type.indexOf("deco_") === 0
+        ? '<label style="font-size:12px;font-weight:800;">Слой декора:</label>' +
+          '<select class="inp" id="tfDecoLayer">' +
+            '<option value="back"' + ((obj.layer || "back") === "back" ? " selected" : "") + '>Задний (за блоками)</option>' +
+            '<option value="front"' + (obj.layer === "front" ? " selected" : "") + '>Передний (поверх блоков)</option>' +
+          '</select>'
+        : "";
+      box.innerHTML =
+        '<label style="font-size:12px;font-weight:800;">Поворот (градусы):</label>' +
+        '<input class="inp" id="tfRot" type="number" step="90" value="' + (obj.rot || 0) + '">' +
+        layerRow +
+        '<label style="font-size:12px;font-weight:800;">Группы (через запятую):</label>' +
+        '<input class="inp" id="tfGroupsList" value="' + gs.join(", ") + '">';
     }
+
+    document.getElementById("trigModal").classList.remove("hidden");
+  }
+
+  function saveModalPayload() {
+    var obj = getPrimarySelectedObj();
+    if (!obj) { document.getElementById("trigModal").classList.add("hidden"); return; }
+
+    if (modalContextMode === "group") {
+      var raw = document.getElementById("tfGroupsList").value || "1";
+      var parsed = raw.split(",").map(function(s) { return parseInt(s.trim(), 10); }).filter(function(n) { return !isNaN(n) && n >= 1; });
+      var finalGroups = parsed.length ? parsed : [1];
+      state.edSelectedObjs.forEach(function(item) {
+        item.groups = finalGroups.slice();
+        item.gid = finalGroups[0];
+      });
+      updateGroupButton();
+    } else {
+      if (document.getElementById("tfTarget")) obj.target = parseInt(document.getElementById("tfTarget").value, 10) || 1;
+      if (document.getElementById("tfMx")) obj.mx = parseFloat(document.getElementById("tfMx").value) || 0;
+      if (document.getElementById("tfMy")) obj.my = parseFloat(document.getElementById("tfMy").value) || 0;
+      if (document.getElementById("tfDur")) obj.dur = Math.max(0.05, parseFloat(document.getElementById("tfDur").value) || 0.5);
+      if (document.getElementById("tfAlpha")) obj.alpha = parseFloat(document.getElementById("tfAlpha").value);
+      if (document.getElementById("tfColor")) obj.tColor = document.getElementById("tfColor").value || "#3b0764";
+      if (document.getElementById("tfShakePow")) obj.shakePow = parseFloat(document.getElementById("tfShakePow").value) || 10;
+      if (document.getElementById("tfSpeedVal")) obj.speedVal = Math.max(0.2, Math.min(25, parseFloat(document.getElementById("tfSpeedVal").value) || 1));
+      if (document.getElementById("tfRot")) obj.rot = parseInt(document.getElementById("tfRot").value, 10) || 0;
+      if (document.getElementById("tfDecoLayer")) {
+        obj.layer = document.getElementById("tfDecoLayer").value === "front" ? "front" : "back";
+        state.edDecoLayer = obj.layer;
+        updateDecoLayerButton();
+      }
+      if (document.getElementById("tfGroupsList")) {
+        var rawG = document.getElementById("tfGroupsList").value || "1";
+        var pG = rawG.split(",").map(function(s) { return parseInt(s.trim(), 10); }).filter(function(n) { return !isNaN(n) && n >= 1; });
+        obj.groups = pG.length ? pG : [1];
+        obj.gid = obj.groups[0];
+        updateGroupButton();
+      }
+    }
+
+    saveLocal();
     document.getElementById("trigModal").classList.add("hidden");
   }
 
   function startPlayLevel(lvl, isTest) {
     state.curLevel = lvl;
     state.isTestPlay = isTest;
+    state.practiceMode = false;
+    state.checkpoint = null;
     state.attempt = 1;
     resetAttempt();
     showScreen("PLAY");
@@ -1434,21 +3181,41 @@ var state = {
 
   function resetAttempt() {
     var lvl = state.curLevel;
+    var sets = lvl.settings || state.edSettings || {};
+    var startMode = sets.startMode || "cube";
+    var startSpeed = Number(sets.startSpeed) || Number(lvl.baseSpeed) || 1;
+    var cp = state.practiceMode ? state.checkpoint : null;
+
     state.levelObjects = (lvl.objs || []).map(function(o) {
+      var passed = cp ? (o.x <= cp.x) : false;
+      var gs = getObjGroups(o);
+      var layer = o.layer === "front" ? "front" : "back";
       return Object.assign({}, o, {
-        ox: o.x, oy: o.y, curAlpha: 1, hiddenObj: false, triggered: false,
-        animT: 0, startX: o.x, startY: o.y, endX: o.x, endY: o.y
+        layer: layer, groups: gs,
+        ox: o.x, oy: o.y, curAlpha: 1, hiddenObj: false, triggered: passed,
+        animT: 0, animDur: o.dur || 0.5, startX: o.x, startY: o.y, endX: o.x, endY: o.y
       });
     });
     var maxX = state.levelObjects.reduce(function(m, o) { return Math.max(m, o.x); }, 40) + 14;
     state.curLevel.endX = maxX;
     state.player = {
-      x: 2, y: 0, vy: 0, rot: 0, gMode: "cube", grav: 1,
-      speed: lvl.baseSpeed || 1, onGround: true, dead: false, deadTimer: 0, trail: []
+      x: cp ? cp.x : 2,
+      y: cp ? cp.y : 0,
+      vy: cp ? cp.vy : 0,
+      rot: cp ? cp.rot : 0,
+      gMode: cp ? cp.gMode : startMode,
+      grav: cp ? cp.grav : 1,
+      speed: cp ? cp.speed : startSpeed,
+      onGround: true,
+      dead: false,
+      deadTimer: 0,
+      trail: []
     };
-    state.camX = 0;
+    state.particles = [];
+    state.camX = Math.max(0, state.player.x - 3.2);
     state.camY = 0;
     state.shakeTime = 0;
+    state.shakePower = 8;
     state.bgColorOverride = null;
     state.grdColorOverride = null;
     state.pulseAlpha = 0;
@@ -1461,35 +3228,52 @@ var state = {
     return Math.max(0.85, Math.min(targetZoom, maxFitZoom));
   }
 
+  function objInGroup(o, targetId) {
+    var gs = getObjGroups(o);
+    return gs.indexOf(targetId) !== -1;
+  }
+
   function triggerAction(t) {
-    var targetId = t.target || 1;
+    var targetId = Number(t.target) || 1;
     if (t.type === "trig_move") {
+      var dur = Math.max(0.05, Number(t.dur) || 0.5);
       state.levelObjects.forEach(function(o) {
-        if ((o.gid || 1) === targetId) {
+        if (objInGroup(o, targetId) && o.type.indexOf("trig_") !== 0) {
           o.startX = o.x;
           o.startY = o.y;
-          o.endX = o.x + (t.mx || 0);
-          o.endY = o.y + (t.my || 2);
-          o.animT = 0.01;
+          o.endX = o.x + (Number(t.mx) || 0);
+          o.endY = o.y + (Number(t.my) || 0);
+          o.animDur = dur;
+          o.animT = 0.001;
         }
       });
     } else if (t.type === "trig_alpha") {
-      state.levelObjects.forEach(function(o) { if ((o.gid || 1) === targetId) o.curAlpha = isNaN(t.alpha) ? 0.3 : t.alpha; });
+      var aVal = isNaN(Number(t.alpha)) ? 0.3 : Math.max(0, Math.min(1, Number(t.alpha)));
+      state.levelObjects.forEach(function(o) {
+        if (objInGroup(o, targetId) && o.type.indexOf("trig_") !== 0) o.curAlpha = aVal;
+      });
     } else if (t.type === "trig_toggle") {
-      state.levelObjects.forEach(function(o) { if ((o.gid || 1) === targetId) o.hiddenObj = !o.hiddenObj; });
+      state.levelObjects.forEach(function(o) {
+        if (objInGroup(o, targetId) && o.type.indexOf("trig_") !== 0) o.hiddenObj = !o.hiddenObj;
+      });
     } else if (t.type === "trig_pulse") {
-      state.pulseAlpha = 0.45;
+      state.pulseAlpha = isNaN(Number(t.alpha)) ? 0.45 : Math.max(0.1, Math.min(1, Number(t.alpha)));
+      playSfx("portal");
     } else if (t.type === "trig_bg") {
       state.bgColorOverride = t.tColor || "#3b0764";
     } else if (t.type === "trig_grd") {
       state.grdColorOverride = t.tColor || "#1e1b4b";
     } else if (t.type === "trig_shake") {
-      state.shakeTime = 0.45;
+      state.shakePower = Number(t.shakePow) || 10;
+      state.shakeTime = Math.max(0.1, Number(t.dur) || 0.4);
+      playSfx("pad");
     } else if (t.type === "trig_speed") {
-      state.player.speed = Math.max(0.7, Math.min(1.8, (t.mx || 1.3)));
+      var spdVal = Number(t.speedVal) || 2;
+      state.player.speed = Math.max(0.2, Math.min(25, spdVal));
+      playSfx("portal");
     } else if (t.type === "trig_spawn") {
       state.levelObjects.forEach(function(o) {
-        if ((o.gid || 1) === targetId && o.type.indexOf("trig_") === 0 && !o.triggered) {
+        if (o !== t && objInGroup(o, targetId) && o.type.indexOf("trig_") === 0) {
           o.triggered = true;
           triggerAction(o);
         }
@@ -1497,7 +3281,39 @@ var state = {
     }
   }
 
+  function recordProgress(pct, completed) {
+    if (!state.curLevel || !state.curLevel.id || state.curLevel.isCustom || state.practiceMode) return;
+    var id = state.curLevel.id;
+    var prev = state.progress[id] || { pct: 0, stars: 0 };
+    var nextPct = Math.max(Number(prev.pct) || 0, pct);
+    var nextStars = Math.max(Number(prev.stars) || 0, completed ? (Number(state.curLevel.stars) || 0) : 0);
+    if (nextPct !== (prev.pct || 0) || nextStars !== (prev.stars || 0)) {
+      state.progress[id] = { pct: nextPct, stars: nextStars };
+      saveLocal();
+      syncProgressCloud();
+    }
+  }
+
+  function killPlayer() {
+    var p = state.player;
+    if (p.dead) return;
+    var pct = Math.min(100, Math.floor((p.x / state.curLevel.endX) * 100));
+    recordProgress(pct, false);
+    p.dead = true;
+    p.deadTimer = 0.45;
+    playSfx("death");
+    spawnParticles(p.x, p.y, 18, "#f43f5e");
+  }
+
   function updatePlay(dt) {
+    for (var k = state.particles.length - 1; k >= 0; k--) {
+      var pt = state.particles[k];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) state.particles.splice(k, 1);
+    }
+
     var p = state.player;
     if (p.dead) {
       p.deadTimer -= dt;
@@ -1510,7 +3326,7 @@ var state = {
 
     state.levelObjects.forEach(function(o) {
       if (o.animT > 0 && o.animT < 1) {
-        o.animT = Math.min(1, o.animT + dt * 2.2);
+        o.animT = Math.min(1, o.animT + dt / Math.max(0.05, o.animDur || 0.5));
         var ease = 1 - Math.pow(1 - o.animT, 3);
         o.x = o.startX + (o.endX - o.startX) * ease;
         o.y = o.startY + (o.endY - o.startY) * ease;
@@ -1527,6 +3343,7 @@ var state = {
       if (p.onGround && (state.holding || state.justPressed)) {
         p.vy = (p.gMode === "robot" ? 17.5 : 15.8) * p.grav;
         p.onGround = false;
+        playSfx("jump");
       }
       if (p.gMode === "robot" && state.holding && p.vy * p.grav > 0) {
         p.vy += 18 * p.grav * dt;
@@ -1536,12 +3353,15 @@ var state = {
       if (!p.onGround && p.gMode === "cube") p.rot += 360 * dt * p.grav;
       else if (p.gMode === "robot") p.rot = 0;
     } else if (p.gMode === "ship") {
-      var thrust = state.holding ? 34 * p.grav : -26 * p.grav;
-      p.vy = Math.max(-13, Math.min(13, p.vy + thrust * dt));
+      var liftAccel = (state.holding ? 46 : -34) * p.grav;
+      var damping = Math.exp(-3.4 * dt);
+      p.vy = (p.vy + liftAccel * dt) * damping;
+      p.vy = Math.max(-12.5, Math.min(12.5, p.vy));
       p.y += p.vy * dt;
-      p.rot = -p.vy * 2.2;
+      var targetTilt = -p.vy * 2.6;
+      p.rot += (targetTilt - p.rot) * Math.min(1, dt * 16);
     } else if (p.gMode === "ufo") {
-      if (state.justPressed) p.vy = 13.5 * p.grav;
+      if (state.justPressed) { p.vy = 13.5 * p.grav; playSfx("jump"); }
       p.vy += -44 * p.grav * dt;
       p.y += p.vy * dt;
       p.rot = -p.vy * 1.2;
@@ -1550,6 +3370,7 @@ var state = {
         p.grav *= -1;
         p.onGround = false;
         p.vy = 4 * p.grav;
+        playSfx("portal");
       }
       p.vy += -50 * p.grav * dt;
       p.y += p.vy * dt;
@@ -1565,6 +3386,7 @@ var state = {
         p.y = p.grav === -1 ? CEILING_TILES - 1 : 0;
         p.vy = 0;
         p.onGround = true;
+        playSfx("portal");
       }
       p.vy += -52 * p.grav * dt;
       p.y += p.vy * dt;
@@ -1574,9 +3396,10 @@ var state = {
     p.onGround = false;
 
     if (p.y <= 0) {
-      if (p.gMode === "wave" && p.grav === 1 && !state.holding) { p.dead = true; p.deadTimer = 0.45; return; }
+      if (p.gMode === "wave" && p.grav === 1 && !state.holding) { killPlayer(); return; }
       p.y = 0;
-      p.vy = 0;
+      if (p.gMode === "ship" && p.vy < 0) p.vy = 0;
+      else if (p.gMode !== "ship") p.vy = 0;
       if (p.grav === 1) {
         p.onGround = true;
         if (p.gMode === "cube") p.rot = Math.round(p.rot / 90) * 90;
@@ -1586,9 +3409,10 @@ var state = {
     if (modeInfo.ceiling) {
       var maxY = CEILING_TILES - 1;
       if (p.y >= maxY) {
-        if (p.gMode === "wave" && p.grav === -1 && !state.holding) { p.dead = true; p.deadTimer = 0.45; return; }
+        if (p.gMode === "wave" && p.grav === -1 && !state.holding) { killPlayer(); return; }
         p.y = maxY;
-        p.vy = 0;
+        if (p.gMode === "ship" && p.vy > 0) p.vy = 0;
+        else if (p.gMode !== "ship") p.vy = 0;
         if (p.grav === -1) {
           p.onGround = true;
           if (p.gMode === "cube") p.rot = Math.round(p.rot / 90) * 90;
@@ -1596,10 +3420,11 @@ var state = {
       }
     }
 
+    var hitRadius = Math.max(1.2, p.speed * 0.85);
     for (var i = 0; i < state.levelObjects.length; i++) {
       var o = state.levelObjects[i];
-      if (o.hiddenObj || o.type.indexOf("trig_") === 0) continue;
-      if (Math.abs(o.x - p.x) > 2.2) continue;
+      if (o.hiddenObj || o.type.indexOf("trig_") === 0 || o.type.indexOf("deco_") === 0) continue;
+      if (Math.abs(o.x - p.x) > Math.max(2.6, hitRadius + 1.4)) continue;
 
       if (o.type === "block" || o.type === "slab") {
         var h = o.type === "slab" ? 0.5 : 1.0;
@@ -1614,48 +3439,124 @@ var state = {
             p.vy = 0;
             p.onGround = true;
           } else {
-            p.dead = true;
-            p.deadTimer = 0.45;
+            killPlayer();
             return;
           }
         }
-      } else if (o.type === "spike") {
-        if (p.x + 0.65 > o.x + 0.25 && p.x + 0.35 < o.x + 0.75 && p.y + 0.65 > o.y + 0.15 && p.y + 0.15 < o.y + 0.72) {
-          p.dead = true;
-          p.deadTimer = 0.45;
+      } else if (o.type.indexOf("spike") === 0) {
+        if (o.type === "spike_ceil") {
+          if (p.x + 0.68 > o.x + 0.22 && p.x + 0.32 < o.x + 0.78 && p.y + 0.85 > o.y + 0.12 && p.y + 0.15 < o.y + 0.92) {
+            killPlayer();
+            return;
+          }
+        } else if (o.type === "spike_double") {
+          if (p.x + 0.74 > o.x + 0.14 && p.x + 0.26 < o.x + 0.86 && p.y + 0.65 > o.y + 0.12 && p.y + 0.15 < o.y + 0.72) {
+            killPlayer();
+            return;
+          }
+        } else {
+          var topBound = o.type === "spike_tall" ? 0.92 : o.type === "spike_small" ? 0.42 : 0.72;
+          var padX = o.type === "spike_small" ? 0.34 : 0.25;
+          if (p.x + 0.65 > o.x + padX && p.x + 0.35 < o.x + (1 - padX) && p.y + 0.65 > o.y + 0.12 && p.y + 0.15 < o.y + topBound) {
+            killPlayer();
+            return;
+          }
+        }
+      } else if (o.type.indexOf("saw") === 0) {
+        var sawHitR = (getSawRadiusFactor(o.type) * 1.15) + 0.24;
+        if (Math.hypot((p.x + 0.5) - (o.x + 0.5), (p.y + 0.5) - (o.y + 0.5)) < sawHitR) {
+          killPlayer();
           return;
         }
-      } else if (o.type === "pad") {
-        if (p.x + 0.8 > o.x && p.x < o.x + 1 && p.y < o.y + 0.4) {
-          p.vy = 20.5 * p.grav;
-          p.onGround = false;
+      } else if (o.type.indexOf("pad") === 0) {
+        if (p.x + 0.8 > o.x && p.x < o.x + 1 && p.y < o.y + 0.45 && p.y > o.y - 0.35) {
+          if (o.type === "pad_blue") {
+            p.grav *= -1;
+            p.vy = 5.5 * p.grav;
+            p.onGround = false;
+            playSfx("portal");
+            spawnParticles(o.x, o.y, 10, "#3b82f6");
+          } else if (o.type === "pad_red") {
+            p.vy = 27.5 * p.grav;
+            p.onGround = false;
+            playSfx("pad");
+            spawnParticles(o.x, o.y, 12, "#ef4444");
+          } else if (o.type === "pad_purple") {
+            p.vy = 13.2 * p.grav;
+            p.onGround = false;
+            playSfx("pad");
+            spawnParticles(o.x, o.y, 10, "#a855f7");
+          } else {
+            p.vy = 20.5 * p.grav;
+            p.onGround = false;
+            playSfx("pad");
+            spawnParticles(o.x, o.y, 10, "#f97316");
+          }
         }
-      } else if (o.type === "orb") {
+      } else if (o.type.indexOf("orb") === 0) {
         if (state.justPressed && Math.hypot(p.x - o.x, p.y - o.y) < 1.35) {
-          p.vy = 16.5 * p.grav;
-          p.onGround = false;
+          if (o.type === "orb_blue") {
+            p.grav *= -1;
+            p.vy = 5.5 * p.grav;
+            p.onGround = false;
+            playSfx("portal");
+            spawnParticles(o.x, o.y, 10, "#3b82f6");
+          } else if (o.type === "orb_purple") {
+            p.vy = 11.2 * p.grav;
+            p.onGround = false;
+            playSfx("orb");
+            spawnParticles(o.x, o.y, 10, "#a855f7");
+          } else if (o.type === "orb_black") {
+            p.vy = -17.5 * p.grav;
+            p.onGround = false;
+            playSfx("orb");
+            spawnParticles(o.x, o.y, 10, "#64748b");
+          } else if (o.type === "orb_green") {
+            p.grav *= -1;
+            p.vy = 15.5 * p.grav;
+            p.onGround = false;
+            playSfx("portal");
+            spawnParticles(o.x, o.y, 10, "#22c55e");
+          } else if (o.type === "orb_red") {
+            p.vy = 25.5 * p.grav;
+            p.onGround = false;
+            playSfx("orb");
+            spawnParticles(o.x, o.y, 12, "#ef4444");
+          } else {
+            p.vy = 16.5 * p.grav;
+            p.onGround = false;
+            playSfx("orb");
+            spawnParticles(o.x, o.y, 10, "#facc15");
+          }
           state.justPressed = false;
         }
       } else if (o.type.indexOf("portal_") === 0) {
-        if (Math.abs(p.x - o.x) < 0.8 && Math.abs(p.y - o.y) < 1.8) {
-          p.gMode = o.type.replace("portal_", "");
-          p.rot = 0;
+        if (Math.abs(p.x - o.x) < hitRadius && Math.abs(p.y - o.y) < 1.8) {
+          var nextM = o.type.replace("portal_", "");
+          if (p.gMode !== nextM) {
+            p.gMode = nextM;
+            p.vy = 0;
+            p.rot = 0;
+            playSfx("portal");
+          }
         }
-      } else if (o.type === "grav_up" && Math.abs(p.x - o.x) < 0.8 && Math.abs(p.y - o.y) < 1.8) {
-        p.grav = -1;
-      } else if (o.type === "grav_down" && Math.abs(p.x - o.x) < 0.8 && Math.abs(p.y - o.y) < 1.8) {
-        p.grav = 1;
-      } else if (o.type === "spd_1" && Math.abs(p.x - o.x) < 0.8) p.speed = 1;
-      else if (o.type === "spd_2" && Math.abs(p.x - o.x) < 0.8) p.speed = 1.3;
-      else if (o.type === "spd_3" && Math.abs(p.x - o.x) < 0.8) p.speed = 1.6;
+      } else if (o.type === "grav_up" && Math.abs(p.x - o.x) < hitRadius && Math.abs(p.y - o.y) < 1.8) {
+        if (p.grav !== -1) { p.grav = -1; playSfx("portal"); }
+      } else if (o.type === "grav_down" && Math.abs(p.x - o.x) < hitRadius && Math.abs(p.y - o.y) < 1.8) {
+        if (p.grav !== 1) { p.grav = 1; playSfx("portal"); }
+      } else if (o.type.indexOf("spd_") === 0 && Math.abs(p.x - o.x) < hitRadius) {
+        var spMeta = getObjectMeta(o.type);
+        if (p.speed !== spMeta.spd) { p.speed = spMeta.spd; playSfx("portal"); }
+      }
     }
 
     p.trail.push({ x: p.x, y: p.y });
     if (p.trail.length > 18) p.trail.shift();
 
     state.camX = p.x - 3.2;
-    var targetCamY = Math.max(0, p.y - 3.2);
-    state.camY += (targetCamY - state.camY) * Math.min(1, dt * 7);
+    var canMoveCamY = (p.gMode === "cube" || p.gMode === "robot");
+    var targetCamY = canMoveCamY ? Math.max(0, p.y - 3.2) : 0;
+    state.camY += (targetCamY - state.camY) * Math.min(1, dt * 8);
 
     if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
     if (state.pulseAlpha > 0) state.pulseAlpha = Math.max(0, state.pulseAlpha - dt * 1.4);
@@ -1663,20 +3564,56 @@ var state = {
     var pct = Math.min(100, Math.floor((p.x / state.curLevel.endX) * 100));
     document.getElementById("hudFill").style.width = pct + "%";
     document.getElementById("hudPct").textContent = pct + "%";
-
-    if (state.curLevel.id && !state.curLevel.isCustom) {
-      var prev = (state.progress[state.curLevel.id] && state.progress[state.curLevel.id].pct) || 0;
-      if (pct > prev) {
-        state.progress[state.curLevel.id] = { pct: pct, stars: pct === 100 ? state.curLevel.stars : 0 };
-        saveLocal();
-      }
-    }
+    recordProgress(pct, false);
 
     if (p.x >= state.curLevel.endX) {
+      recordProgress(100, true);
+      playSfx("win");
       if (state.isTestPlay) showScreen("EDITOR");
       else { alert("Уровень «" + state.curLevel.name + "» пройден на 100%!"); showScreen("menuScreen"); updateTopUI(); }
     }
     state.justPressed = false;
+  }
+
+  function updateEditorKeyboard(dt) {
+    if (state.mode !== "editor") return;
+    var tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (!document.getElementById("trigModal").classList.contains("hidden") ||
+        !document.getElementById("edPauseModal").classList.contains("hidden") ||
+        !document.getElementById("lvlSettingsModal").classList.contains("hidden")) return;
+
+    var panSpeed = (state.keysDown["ShiftLeft"] || state.keysDown["ShiftRight"] ? 1150 : 620) * dt;
+    if (state.keysDown["ArrowRight"]) {
+      state.edTargetCamX += panSpeed;
+    }
+    if (state.keysDown["ArrowLeft"]) {
+      state.edTargetCamX = Math.max(0, state.edTargetCamX - panSpeed);
+    }
+    if (state.keysDown["ArrowUp"]) {
+      state.edTargetCamY += panSpeed;
+    }
+    if (state.keysDown["ArrowDown"]) {
+      state.edTargetCamY = Math.max(0, state.edTargetCamY - panSpeed);
+    }
+
+    var dxObj = (state.keysDown["KeyD"] ? 1 : 0) - (state.keysDown["KeyA"] ? 1 : 0);
+    var dyObj = (state.keysDown["KeyW"] ? 1 : 0) - (state.keysDown["KeyS"] ? 1 : 0);
+    if (state.edSelectedObjs.length && (dxObj !== 0 || dyObj !== 0)) {
+      var stepRate = (state.keysDown["ShiftLeft"] || state.keysDown["ShiftRight"] ? 12 : 6) * dt;
+      state.edSelectedObjs.forEach(function(o) {
+        o.x = Math.max(0, +(o.x + dxObj * stepRate).toFixed(3));
+        o.y = Math.max(0, +(o.y + dyObj * stepRate).toFixed(3));
+      });
+      state.edObjMoveAccum += dt;
+      if (state.edObjMoveAccum >= 0.25) {
+        state.edObjMoveAccum = 0;
+        saveLocal();
+      }
+    } else if (state.edObjMoveAccum > 0) {
+      state.edObjMoveAccum = 0;
+      saveLocal();
+    }
   }
 
   var canvas = document.getElementById("gameCanvas");
@@ -1687,108 +3624,322 @@ var state = {
     state.holding = val;
   }
 
+  function placeEditorObjectAtCell(gx, gy) {
+    if (!state.edSelectedCatalog || gx < 0 || gy < 0) return;
+    var exists = state.edObjects.find(function(o) { return Math.abs(o.x - gx) < 0.2 && Math.abs(o.y - gy) < 0.2; });
+    if (!exists) {
+      var texId = BLOCK_TEXTURES[state.edTexIndex % BLOCK_TEXTURES.length].id;
+      var primary = getPrimarySelectedObj();
+      var curGroups = primary ? getObjGroups(primary).slice() : [1];
+      var isDeco = state.edSelectedCatalog.type.indexOf("deco_") === 0;
+      var obj = { type: state.edSelectedCatalog.type, x: gx, y: gy, rot: 0, tex: texId, layer: isDeco ? state.edDecoLayer : "back", groups: curGroups, gid: curGroups[0], target: 1, mx: 0, my: 2, dur: 0.5 };
+      state.edObjects.push(obj);
+      setSingleSelectedObj(obj);
+      state.edPasteStreak = 0;
+      updateGroupButton();
+      saveLocal();
+    }
+  }
+
+  function applyEditorActionAtCell(gx, gy, isSwipeStep) {
+    if (state.edTool === "build") {
+      placeEditorObjectAtCell(gx, gy);
+    } else if (state.edTool === "del") {
+      var beforeLen = state.edObjects.length;
+      state.edObjects = state.edObjects.filter(function(o) { return !(Math.abs(o.x - gx) < 0.7 && Math.abs(o.y - gy) < 0.7); });
+      state.edSelectedObjs = state.edSelectedObjs.filter(function(o) { return state.edObjects.indexOf(o) !== -1; });
+      if (state.edObjects.length !== beforeLen) {
+        updateGroupButton();
+        saveLocal();
+      }
+    } else if (state.edTool === "edit" || state.edTool === "freemove") {
+      var found = state.edObjects.find(function(o) { return Math.abs(o.x - gx) < 0.7 && Math.abs(o.y - gy) < 0.7; }) || null;
+      if (isSwipeStep) {
+        if (found && state.edSelectedObjs.indexOf(found) === -1) {
+          state.edSelectedObjs.push(found);
+        }
+      } else {
+        if (found) {
+          if (state.edSwipeEnabled || state.shiftKeyDown) toggleSelectedObj(found);
+          else setSingleSelectedObj(found);
+        } else if (!state.edSwipeEnabled) {
+          setSingleSelectedObj(null);
+        }
+      }
+      state.edPasteStreak = 0;
+      var primary = getPrimarySelectedObj();
+      if (primary && primary.type.indexOf("deco_") === 0) {
+        state.edDecoLayer = primary.layer === "front" ? "front" : "back";
+        updateDecoLayerButton();
+      }
+      updateGroupButton();
+      if (!isSwipeStep && state.edTool === "freemove" && state.edSelectedObjs.length > 0) {
+        state.edFreeMoving = true;
+      }
+    }
+  }
+
   window.addEventListener("keydown", function(e) {
-    if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
-      if (state.mode === "play") { e.preventDefault(); setHold(true); }
+    state.keysDown[e.code] = true;
+    state.shiftKeyDown = !!(e.shiftKey);
+    var tag = document.activeElement ? document.activeElement.tagName : "";
+    var isTyping = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+
+    if (state.mode === "play") {
+      if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+        e.preventDefault();
+        setHold(true);
+      } else if (e.code === "ShiftLeft" || e.code === "ShiftRight") {
+        if (state.practiceMode && !state.player.dead) {
+          e.preventDefault();
+          handleAction("placeCheckpoint");
+        }
+      } else if (e.code === "KeyR") {
+        e.preventDefault();
+        state.attempt++;
+        resetAttempt();
+      } else if (e.code === "Escape") {
+        e.preventDefault();
+        handleAction("exitPlay");
+      }
+      return;
+    }
+
+    if (state.mode === "editor" && !isTyping) {
+      var modalOpen = !document.getElementById("trigModal").classList.contains("hidden") ||
+                      !document.getElementById("edPauseModal").classList.contains("hidden") ||
+                      !document.getElementById("lvlSettingsModal").classList.contains("hidden");
+
+      if (e.code === "Escape") {
+        e.preventDefault();
+        if (!document.getElementById("trigModal").classList.contains("hidden")) {
+          document.getElementById("trigModal").classList.add("hidden");
+        } else if (!document.getElementById("lvlSettingsModal").classList.contains("hidden")) {
+          document.getElementById("lvlSettingsModal").classList.add("hidden");
+        } else if (!document.getElementById("edPauseModal").classList.contains("hidden")) {
+          document.getElementById("edPauseModal").classList.add("hidden");
+        } else {
+          openEdPauseModal();
+        }
+        return;
+      }
+
+      if (modalOpen) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyC") {
+        e.preventDefault();
+        copySelectedObject();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyV") {
+        e.preventDefault();
+        pasteCopiedObject();
+        return;
+      }
+
+      if (e.code === "Digit1" || e.code === "Numpad1") { setEdTool("build"); }
+      else if (e.code === "Digit2" || e.code === "Numpad2") { handleAction("edToggleSwipe"); }
+      else if (e.code === "Digit3" || e.code === "Numpad3") { setEdTool("pan"); }
+      else if (e.code === "Digit4" || e.code === "Numpad4") { setEdTool("freemove"); }
+      else if (e.code === "Digit5" || e.code === "Numpad5") { setEdTool("edit"); }
+      else if (e.code === "Digit6" || e.code === "Numpad6") { setEdTool("del"); }
+      else if (e.code === "KeyR") { handleAction("edRotate"); }
+      else if (e.code === "KeyQ") { handleAction("edMoveLeft"); }
+      else if (e.code === "KeyE") { handleAction("edMoveRight"); }
+      else if (e.code === "KeyG") { handleAction("edEditGroup"); }
+      else if (e.code === "KeyO") { handleAction("edEditObj"); }
+      else if (e.code === "KeyL") { handleAction("edDecoLayerCycle"); }
+      else if (e.code === "KeyT") { handleAction("edTexCycle"); }
+      else if (e.code === "KeyP" || e.code === "F5") { e.preventDefault(); handleAction("edTest"); }
+      else if (e.code === "Equal" || e.code === "NumpadAdd") { handleAction("edZoomIn"); }
+      else if (e.code === "Minus" || e.code === "NumpadSubtract") { handleAction("edZoomOut"); }
+      else if ((e.code === "Delete" || e.code === "Backspace") && state.edSelectedObjs.length) {
+        e.preventDefault();
+        var toRemove = state.edSelectedObjs.slice();
+        state.edObjects = state.edObjects.filter(function(o) { return toRemove.indexOf(o) === -1; });
+        state.edSelectedObjs = [];
+        updateGroupButton();
+        saveLocal();
+      }
     }
   });
   window.addEventListener("keyup", function(e) {
+    state.keysDown[e.code] = false;
+    state.shiftKeyDown = !!(e.shiftKey);
     if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") setHold(false);
+  });
+  window.addEventListener("blur", function() {
+    state.keysDown = {};
+    state.shiftKeyDown = false;
+    setHold(false);
   });
 
   canvas.addEventListener("pointerdown", function(e) {
     if (state.mode === "play") {
       setHold(true);
-    } else if (state.mode === "editor") {
-      var rect = canvas.getBoundingClientRect();
-      var px = e.clientX - rect.left;
-      var py = e.clientY - rect.top;
-      if (e.button === 2 || e.shiftKey) {
-        state.edPanning = true;
-        state.edLastPtr = { x: px, y: py };
-        return;
-      }
-      var step = TILE * state.edZoom;
-      var groundY = canvas.height - 135;
-      var gx = Math.floor((px + state.edCamX) / step);
-      var gy = Math.floor((groundY - py + state.edCamY) / step);
-      if (gx < 0 || gy < 0) return;
-
-      if (state.edTool === "build" && state.edSelectedCatalog) {
-        var exists = state.edObjects.find(function(o) { return Math.abs(o.x - gx) < 0.2 && Math.abs(o.y - gy) < 0.2; });
-        if (!exists) {
-          var obj = { type: state.edSelectedCatalog.type, x: gx, y: gy, rot: 0, gid: 1, target: 1, mx: 0, my: 2 };
-          state.edObjects.push(obj);
-          state.edSelectedObj = obj;
-        }
-      } else if (state.edTool === "del") {
-        state.edObjects = state.edObjects.filter(function(o) { return !(Math.abs(o.x - gx) < 0.7 && Math.abs(o.y - gy) < 0.7); });
-      } else if (state.edTool === "edit") {
-        state.edSelectedObj = state.edObjects.find(function(o) { return Math.abs(o.x - gx) < 0.7 && Math.abs(o.y - gy) < 0.7; }) || null;
-      }
+      return;
     }
+    if (state.mode !== "editor") return;
+
+    var rect = canvas.getBoundingClientRect();
+    var px = e.clientX - rect.left;
+    var py = e.clientY - rect.top;
+    state.edPointerDown = true;
+    state.shiftKeyDown = !!e.shiftKey;
+    state.edLastPtr = { x: px, y: py };
+
+    if (e.button === 2 || e.shiftKey || state.edTool === "pan") {
+      state.edPanning = true;
+      return;
+    }
+
+    var step = TILE * state.edZoom;
+    var groundY = canvas.height - 135;
+    var gx = Math.floor((px + state.edCamX) / step);
+    var gy = Math.floor((groundY - py + state.edCamY) / step);
+    state.edLastCell = { x: gx, y: gy };
+    applyEditorActionAtCell(gx, gy, false);
   });
 
   window.addEventListener("pointermove", function(e) {
-    if (state.mode === "editor" && state.edPanning) {
-      var rect = canvas.getBoundingClientRect();
-      var px = e.clientX - rect.left;
-      var py = e.clientY - rect.top;
-      state.edCamX = Math.max(0, state.edCamX - (px - state.edLastPtr.x));
-      state.edCamY = Math.max(0, state.edCamY + (py - state.edLastPtr.y));
+    if (state.mode !== "editor" || !state.edPointerDown) return;
+    var rect = canvas.getBoundingClientRect();
+    var px = e.clientX - rect.left;
+    var py = e.clientY - rect.top;
+    var dx = px - state.edLastPtr.x;
+    var dy = py - state.edLastPtr.y;
+
+    if (state.edPanning) {
+      state.edTargetCamX = Math.max(0, state.edTargetCamX - dx);
+      state.edTargetCamY = Math.max(0, state.edTargetCamY + dy);
       state.edLastPtr = { x: px, y: py };
+      return;
     }
+
+    var step = TILE * state.edZoom;
+    if (state.edFreeMoving && state.edSelectedObjs.length > 0) {
+      state.edSelectedObjs.forEach(function(o) {
+        o.x = Math.max(0, +(o.x + dx / step).toFixed(3));
+        o.y = Math.max(0, +(o.y - dy / step).toFixed(3));
+      });
+      state.edLastPtr = { x: px, y: py };
+      return;
+    }
+
+    if (state.edSwipeEnabled && (state.edTool === "build" || state.edTool === "edit" || state.edTool === "del")) {
+      var groundY = canvas.height - 135;
+      var gx = Math.floor((px + state.edCamX) / step);
+      var gy = Math.floor((groundY - py + state.edCamY) / step);
+      if (gx !== state.edLastCell.x || gy !== state.edLastCell.y) {
+        state.edLastCell = { x: gx, y: gy };
+        applyEditorActionAtCell(gx, gy, true);
+      }
+    }
+    state.edLastPtr = { x: px, y: py };
   });
-  window.addEventListener("pointerup", function() { setHold(false); state.edPanning = false; });
+
+  window.addEventListener("pointerup", function() {
+    setHold(false);
+    if (state.edFreeMoving) saveLocal();
+    state.edPointerDown = false;
+    state.edPanning = false;
+    state.edFreeMoving = false;
+    state.edLastCell = { x: -1, y: -1 };
+  });
   canvas.addEventListener("contextmenu", function(e) { e.preventDefault(); });
 
-  function drawObject(o, step, groundY, camX, camY) {
+  function drawBlockTexture2K(ctx, texId, step, h) {
+    var pat = get2KPattern(ctx, texId);
+    if (pat) {
+      ctx.save();
+      ctx.fillStyle = pat;
+      ctx.fillRect(-step / 2, -step / 2, step, h);
+      ctx.restore();
+    }
+  }
+
+  function drawObject(o, step, groundY, camX, camY, timeSec) {
     if (o.hiddenObj) return;
     var sx = o.x * step - camX;
     var sy = groundY - (o.y + 1) * step + camY;
-    if (sx < -step * 2 || sx > canvas.width + step * 2) return;
+    if (sx < -step * 2.5 || sx > canvas.width + step * 2.5) return;
 
+    var meta = getObjectMeta(o.type);
     ctx.save();
     ctx.globalAlpha = o.curAlpha !== undefined ? o.curAlpha : 1;
     ctx.translate(sx + step / 2, sy + step / 2);
-    if (o.rot) ctx.rotate((o.rot * Math.PI) / 180);
+    if (o.type.indexOf("saw") === 0) {
+      var spin = state.mode === "play" ? timeSec * 5.5 : 0;
+      ctx.rotate(spin + ((o.rot || 0) * Math.PI) / 180);
+    } else if (o.rot) {
+      ctx.rotate((o.rot * Math.PI) / 180);
+    }
 
     if (o.type === "block" || o.type === "slab") {
       var h = o.type === "slab" ? step * 0.5 : step;
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#091329";
       ctx.fillRect(-step / 2, -step / 2, step, h);
+      drawBlockTexture2K(ctx, o.tex || "grid", step, h);
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2;
       ctx.strokeRect(-step / 2, -step / 2, step, h);
-    } else if (o.type === "spike") {
-      ctx.fillStyle = "#1e1b4b";
-      ctx.strokeStyle = "#f43f5e";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(0, -step / 2 + 2);
-      ctx.lineTo(step / 2 - 2, step / 2 - 1);
-      ctx.lineTo(-step / 2 + 2, step / 2 - 1);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    } else if (o.type === "orb") {
-      ctx.fillStyle = "#facc15";
+    } else if (o.type.indexOf("spike") === 0) {
+      drawSpikeShape(ctx, step, step, o.type);
+    } else if (o.type.indexOf("saw") === 0) {
+      drawSawShape(ctx, step * getSawRadiusFactor(o.type), o.type === "saw_large" ? 12 : 10);
+    } else if (o.type.indexOf("deco_") === 0) {
+      drawDecoShape(ctx, step, step, o.type);
+    } else if (o.type.indexOf("orb") === 0) {
+      var oCol = getOrbColor(o.type);
+      ctx.fillStyle = oCol;
       ctx.beginPath();
       ctx.arc(0, 0, step * 0.34, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#fff";
+      ctx.strokeStyle = o.type === "orb_black" ? "#a855f7" : "#ffffff";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(0, 0, step * 0.44, 0, Math.PI * 2);
+      ctx.arc(0, 0, step * 0.45, 0, Math.PI * 2);
       ctx.stroke();
-    } else if (o.type === "pad") {
-      ctx.fillStyle = "#f97316";
-      ctx.fillRect(-step * 0.42, step * 0.28, step * 0.84, step * 0.22);
-    } else if (o.type.indexOf("portal_") === 0 || o.type.indexOf("grav_") === 0 || o.type.indexOf("spd_") === 0) {
-      var col = o.type.indexOf("ship") !== -1 ? "#ec4899" : o.type.indexOf("wave") !== -1 ? "#00e5ff" : o.type.indexOf("ball") !== -1 ? "#ef4444" : "#22c55e";
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(-step * 0.25, -step * 0.9, step * 0.5, step * 1.8);
+    } else if (o.type.indexOf("pad") === 0) {
+      var pCol = getPadColor(o.type);
+      ctx.fillStyle = pCol;
+      ctx.fillRect(-step * 0.44, step * 0.28, step * 0.88, step * 0.22);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(-step * 0.44, step * 0.28, step * 0.88, step * 0.22);
+    } else if (o.type.indexOf("portal_") === 0 || o.type.indexOf("grav_") === 0) {
+      ctx.fillStyle = meta.color + "33";
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, step * 0.28, step * 0.92, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, step * 0.15, step * 0.58, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 9px sans-serif";
+      ctx.textAlign = "center";
+      var tag = o.type === "grav_up" ? "↑" : o.type === "grav_down" ? "↓" : o.type.replace("portal_", "").slice(0, 3).toUpperCase();
+      ctx.fillText(tag, 0, 3);
+    } else if (o.type.indexOf("spd_") === 0) {
+      for (var ci = 0; ci < meta.chevrons; ci++) {
+        var cox = (ci - (meta.chevrons - 1) / 2) * (step * 0.24);
+        ctx.strokeStyle = ci === meta.chevrons - 1 ? "#ffffff" : meta.color;
+        ctx.lineWidth = 3.0;
+        ctx.beginPath();
+        ctx.moveTo(cox - step * 0.12, -step * 0.36);
+        ctx.lineTo(cox + step * 0.1, 0);
+        ctx.lineTo(cox - step * 0.12, step * 0.36);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 9px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(meta.spd + "x", 0, step * 0.58);
     } else if (o.type.indexOf("trig_") === 0 && state.mode === "editor") {
       ctx.fillStyle = "rgba(168,85,247,0.85)";
       ctx.fillRect(-step * 0.4, -step * 0.4, step * 0.8, step * 0.8);
@@ -1798,18 +3949,46 @@ var state = {
       ctx.fillText(o.type.replace("trig_", "").toUpperCase(), 0, 3);
     }
 
-    if (state.mode === "editor" && state.edSelectedObj === o) {
-      ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 2.5;
+    if (state.mode === "editor") {
+      var gs = getObjGroups(o);
+      if (!(gs.length === 1 && gs[0] === 1)) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.fillRect(-step / 2, -step / 2 - 12, step, 11);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 8px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("G:" + gs.join(","), 0, -4);
+      }
+    }
+
+    if (state.mode === "editor" && state.edSelectedObjs.indexOf(o) !== -1) {
+      var isPrimary = getPrimarySelectedObj() === o;
+      ctx.strokeStyle = isPrimary ? "#fde047" : "#38ef7d";
+      ctx.lineWidth = isPrimary ? 2.6 : 2.0;
       ctx.strokeRect(-step / 2 - 3, -step / 2 - 3, step + 6, step + 6);
     }
     ctx.restore();
+  }
+
+  function renderLayeredObjects(objs, layerFilter, step, groundY, camX, camY, timeSec) {
+    objs.forEach(function(o) {
+      var isDeco = o.type.indexOf("deco_") === 0;
+      var oLayer = isDeco ? (o.layer === "front" ? "front" : "back") : "main";
+      if (layerFilter === "back" && oLayer === "back") {
+        drawObject(o, step, groundY, camX, camY, timeSec);
+      } else if (layerFilter === "main" && oLayer === "main") {
+        drawObject(o, step, groundY, camX, camY, timeSec);
+      } else if (layerFilter === "front" && oLayer === "front") {
+        drawObject(o, step, groundY, camX, camY, timeSec);
+      }
+    });
   }
 
   var lastTime = performance.now();
   function loop(now) {
     var dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
+    var timeSec = now / 1000;
 
     if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
       canvas.width = window.innerWidth;
@@ -1844,10 +4023,21 @@ var state = {
       var camY = state.camY * step;
 
       ctx.save();
-      if (state.shakeTime > 0) ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+      if (state.shakeTime > 0) {
+        var sp = state.shakePower || 8;
+        ctx.translate((Math.random() - 0.5) * sp * 2, (Math.random() - 0.5) * sp * 2);
+      }
 
       ctx.fillStyle = state.grdColorOverride || theme.grd;
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      var grdPat = get2KPattern(ctx, "concrete");
+      if (grdPat) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        ctx.fillStyle = grdPat;
+        ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+        ctx.restore();
+      }
       ctx.strokeStyle = theme.line;
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(canvas.width, groundY); ctx.stroke();
@@ -1862,11 +4052,33 @@ var state = {
         ctx.beginPath(); ctx.moveTo(0, ceilY); ctx.lineTo(canvas.width, ceilY); ctx.stroke();
       }
 
-      state.levelObjects.forEach(function(o) { drawObject(o, step, groundY, camX, camY); });
+      renderLayeredObjects(state.levelObjects, "back", step, groundY, camX, camY, timeSec);
+      renderLayeredObjects(state.levelObjects, "main", step, groundY, camX, camY, timeSec);
+
+      if (state.practiceMode && state.checkpoint) {
+        var cpx = state.checkpoint.x * step - camX + step * 0.5;
+        var cpy = groundY - (state.checkpoint.y + 0.5) * step + camY;
+        ctx.save();
+        ctx.translate(cpx, cpy);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = "#38ef7d";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-step * 0.22, -step * 0.22, step * 0.44, step * 0.44);
+        ctx.restore();
+      }
 
       var finX = state.curLevel.endX * step - camX;
       ctx.fillStyle = "rgba(34,197,94,0.35)";
       ctx.fillRect(finX, 0, 18, groundY);
+
+      state.particles.forEach(function(pt) {
+        var ptx = pt.x * step - camX;
+        var pty = groundY - pt.y * step + camY;
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(ptx - 4, pty - 4, 8, 8);
+      });
+      ctx.globalAlpha = 1;
 
       var p = state.player;
       if (!p.dead) {
@@ -1885,9 +4097,11 @@ var state = {
         ctx.translate(px + step / 2, py + step / 2);
         if (p.grav === -1) ctx.scale(1, -1);
         ctx.rotate((p.rot * Math.PI) / 180);
-        drawPlayerVehicle(ctx, p.gMode, state.iconId, step, state.col1, state.col2, now / 1000);
+        drawPlayerVehicle(ctx, p.gMode, state.iconId, step, state.col1, state.col2, timeSec);
         ctx.restore();
       }
+
+      renderLayeredObjects(state.levelObjects, "front", step, groundY, camX, camY, timeSec);
       ctx.restore();
 
       if (state.pulseAlpha > 0) {
@@ -1895,6 +4109,11 @@ var state = {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
     } else if (state.mode === "editor") {
+      updateEditorKeyboard(dt);
+      var smooth = Math.min(1, dt * 16);
+      state.edCamX += (state.edTargetCamX - state.edCamX) * smooth;
+      state.edCamY += (state.edTargetCamY - state.edCamY) * smooth;
+
       var step = TILE * state.edZoom;
       var groundY = canvas.height - 135;
 
@@ -1923,7 +4142,9 @@ var state = {
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(canvas.width, groundY); ctx.stroke();
 
-      state.edObjects.forEach(function(o) { drawObject(o, step, groundY, state.edCamX, state.edCamY); });
+      renderLayeredObjects(state.edObjects, "back", step, groundY, state.edCamX, state.edCamY, timeSec);
+      renderLayeredObjects(state.edObjects, "main", step, groundY, state.edCamX, state.edCamY, timeSec);
+      renderLayeredObjects(state.edObjects, "front", step, groundY, state.edCamX, state.edCamY, timeSec);
     }
 
     requestAnimationFrame(loop);
